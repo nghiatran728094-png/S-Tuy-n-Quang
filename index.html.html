@@ -1,0 +1,2130 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Đề Thi Thử TN THPT Lần 1 (2025 - 2026) - Môn Hóa Học - Sở GD&ĐT Tuyên Quang</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background-color: #f3f6fa;
+      color: #1e293b;
+      -webkit-tap-highlight-color: transparent;
+    }
+    .chem-sub {
+      font-size: 0.74em;
+      vertical-align: sub;
+      line-height: 0;
+    }
+    .chem-sup {
+      font-size: 0.74em;
+      vertical-align: super;
+      line-height: 0;
+    }
+    .option-card {
+      transition: all 0.16s ease-in-out;
+    }
+    .option-card:active {
+      transform: scale(0.995);
+    }
+    /* Custom scrollbar for question palette */
+    ::-webkit-scrollbar {
+      width: 6px;
+      height: 6px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #f1f5f9;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #cbd5e1;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #94a3b8;
+    }
+    @media print {
+      .no-print {
+        display: none !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-40 bg-white/95 backdrop-blur border-b border-slate-200 shadow-sm no-print">
+    <div class="max-w-7xl mx-auto px-3 sm:px-6 py-2.5 flex flex-wrap items-center justify-between gap-2">
+      <!-- Left: Exam Title -->
+      <div class="flex items-center gap-2.5 min-w-0">
+        <div class="w-9 h-9 rounded-xl bg-blue-600 text-white flex items-center justify-center font-extrabold text-sm shrink-0 shadow-sm">
+          HÓA
+        </div>
+        <div class="min-w-0">
+          <div class="text-xs font-semibold text-blue-700 uppercase tracking-wide truncate">
+            Sở GD&amp;ĐT Tỉnh Tuyên Quang • Lần 1 (2025 - 2026)
+          </div>
+          <h1 class="text-sm sm:text-base font-bold text-slate-800 truncate">
+            Đề Thi Thử Tốt Nghiệp THPT - Môn Hóa Học
+          </h1>
+        </div>
+      </div>
+
+      <!-- Center/Right: Mode Switcher, Timer & Submit -->
+      <div class="flex items-center gap-2 sm:gap-3 ml-auto">
+        <!-- Mode Badge / Switch -->
+        <button id="btnOpenModeModal" type="button"
+          class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-xl text-xs sm:text-sm font-semibold border transition cursor-pointer bg-slate-50 hover:bg-slate-100 border-slate-300 text-slate-700">
+          <span id="modeDot" class="w-2 h-2 rounded-full bg-emerald-500"></span>
+          <span id="currentModeLabel">Chế độ: Tự luyện</span>
+          <svg class="w-3.5 h-3.5 text-slate-500" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+          </svg>
+        </button>
+
+        <!-- Timer Display -->
+        <div id="timerBox" class="flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-mono font-bold text-sm sm:text-base shadow-inner">
+          <svg class="w-4 h-4 text-amber-600 shrink-0" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <circle cx="12" cy="13" r="8"></circle>
+            <path stroke-linecap="round" d="M12 9v4l2.5 2.5M9 2h6"></path>
+          </svg>
+          <span id="timerText">50:00</span>
+        </div>
+
+        <!-- Submit / Reset Button -->
+        <button id="btnSubmitExam" type="button"
+          class="px-3.5 sm:px-5 py-1.5 sm:py-2 rounded-xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-xs sm:text-sm shadow-sm transition cursor-pointer">
+          Nộp bài
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- START / MODE SELECTION MODAL -->
+  <div id="startModal" class="fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-xl w-full p-5 sm:p-7 shadow-2xl border border-slate-100 animate-fadeIn">
+      <div class="text-center border-b border-slate-100 pb-4 mb-5">
+        <span class="inline-block px-3 py-1 rounded-full bg-blue-50 text-blue-700 text-xs font-bold tracking-wider uppercase mb-2">
+          Đề chính thức • Chuẩn cấu trúc 2025
+        </span>
+        <h2 class="text-lg sm:text-xl font-extrabold text-slate-900">
+          SỞ GIÁO DỤC VÀ ĐÀO TẠO TỈNH TUYÊN QUANG
+        </h2>
+        <p class="text-sm sm:text-base font-bold text-blue-700 mt-1">
+          ĐỀ THI THỬ TỐT NGHIỆP THPT LẦN 1 • NĂM HỌC 2025 - 2026
+        </p>
+        <p class="text-xs sm:text-sm text-slate-600 mt-1">
+          Môn thi: <strong>HÓA HỌC</strong> • Thời gian làm bài: <strong>50 phút</strong> (28 câu hỏi)
+        </p>
+      </div>
+
+      <!-- Student Info Optional -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Họ và tên thí sinh (tùy chọn)</label>
+          <input id="inputStudentName" type="text" placeholder="Nhập họ và tên..."
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+        <div>
+          <label class="block text-xs font-semibold text-slate-600 mb-1">Số báo danh (tùy chọn)</label>
+          <input id="inputStudentId" type="text" placeholder="VD: 190025"
+            class="w-full px-3 py-2 rounded-xl border border-slate-300 text-sm focus:outline-none focus:ring-2 focus:ring-blue-500" />
+        </div>
+      </div>
+
+      <!-- Mode Selection Cards -->
+      <div class="space-y-3 mb-6">
+        <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Chọn chế độ làm bài:</p>
+
+        <label id="cardModePractice"
+          class="flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 cursor-pointer transition">
+          <input type="radio" name="examMode" value="practice" checked class="mt-1 accent-emerald-600 w-4 h-4" />
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm sm:text-base">Chế độ Tự luyện</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-emerald-600 text-white">Khuyên dùng ôn tập</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              Có đồng hồ bấm giờ (tùy chọn đếm ngược 50 phút hoặc đếm xuôi). Cho phép bấm <strong>"Kiểm tra câu này"</strong> để xem ngay đáp án đúng và lời giải chi tiết từng câu.
+            </p>
+            <div id="practiceTimerOption" class="mt-2.5 flex flex-wrap items-center gap-3 text-xs text-slate-700 bg-white/80 px-3 py-2 rounded-xl border border-emerald-200">
+              <span class="font-semibold">Kiểu đồng hồ:</span>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="practiceTimerType" value="countdown" checked class="accent-emerald-600" />
+                <span>Đếm ngược 50:00</span>
+              </label>
+              <label class="inline-flex items-center gap-1 cursor-pointer">
+                <input type="radio" name="practiceTimerType" value="countup" class="accent-emerald-600" />
+                <span>Đếm xuôi từ 00:00</span>
+              </label>
+            </div>
+          </div>
+        </label>
+
+        <label id="cardModeExam"
+          class="flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-blue-400 bg-white cursor-pointer transition">
+          <input type="radio" name="examMode" value="exam" class="mt-1 accent-blue-600 w-4 h-4" />
+          <div class="flex-1">
+            <div class="flex items-center justify-between">
+              <span class="font-bold text-slate-900 text-sm sm:text-base">Chế độ Thi thật</span>
+              <span class="text-[11px] font-bold px-2 py-0.5 rounded-lg bg-blue-600 text-white">Chuẩn phòng thi</span>
+            </div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-1 leading-relaxed">
+              Đồng hồ đếm ngược <strong>50:00</strong>, tự động thu bài khi hết giờ. Ẩn toàn bộ đáp án và lời giải trong lúc làm bài; chỉ hiển thị điểm thang 10 và lời giải chi tiết sau khi bấm <strong>Nộp bài</strong>.
+            </p>
+          </div>
+        </label>
+      </div>
+
+      <button id="btnStartExam" type="button"
+        class="w-full py-3 rounded-2xl bg-blue-600 hover:bg-blue-700 active:bg-blue-800 text-white font-bold text-base shadow-lg shadow-blue-600/20 transition cursor-pointer">
+        Bắt đầu làm bài ngay
+      </button>
+    </div>
+  </div>
+
+  <!-- CONFIRM SUBMIT MODAL -->
+  <div id="confirmModal" class="fixed inset-0 z-50 hidden bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full p-6 shadow-2xl border border-slate-100">
+      <div class="w-12 h-12 rounded-2xl bg-amber-100 text-amber-600 flex items-center justify-center mx-auto mb-3">
+        <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M12 9v3.75m9-.75a9 9 0 11-18 0 9 9 0 0118 0zm-9 3.75h.008v.008H12v-.008z" />
+        </svg>
+      </div>
+      <h3 class="text-lg font-bold text-center text-slate-900">Xác nhận nộp bài thi?</h3>
+      <p id="confirmSummaryText" class="text-sm text-slate-600 text-center mt-2 leading-relaxed">
+        Bạn đã hoàn thành 0/28 câu hỏi. Sau khi nộp bài, hệ thống sẽ chấm điểm và hiển thị đáp án, lời giải chi tiết.
+      </p>
+      <div class="mt-5 flex gap-3">
+        <button id="btnCancelSubmit" type="button"
+          class="flex-1 py-2.5 rounded-xl border border-slate-300 text-slate-700 font-semibold text-sm hover:bg-slate-50 cursor-pointer">
+          Tiếp tục làm bài
+        </button>
+        <button id="btnConfirmSubmit" type="button"
+          class="flex-1 py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm cursor-pointer">
+          Nộp bài ngay
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- RESULT SCORE BANNER (SHOWN AFTER SUBMIT) -->
+  <section id="resultBanner" class="hidden max-w-7xl w-full mx-auto px-3 sm:px-6 pt-5">
+    <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+      <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-5">
+        <div>
+          <span class="inline-flex items-center gap-1.5 px-3 py-1 rounded-full bg-emerald-50 text-emerald-700 text-xs font-bold uppercase">
+            Đã hoàn thành bài thi
+          </span>
+          <h2 class="text-xl sm:text-2xl font-extrabold text-slate-900 mt-2">
+            Kết quả bài làm môn Hóa học
+          </h2>
+          <p id="resultStudentMeta" class="text-xs sm:text-sm text-slate-500 mt-1">
+            Thí sinh: Tự do • Thời gian hoàn thành: --:--
+          </p>
+        </div>
+
+        <div class="grid grid-cols-2 sm:grid-cols-4 gap-3">
+          <div class="bg-blue-50 border border-blue-200 rounded-2xl px-4 py-3 text-center">
+            <div class="text-xs font-semibold text-blue-700">Tổng điểm (Thang 10)</div>
+            <div id="scoreTotal" class="text-2xl sm:text-3xl font-extrabold text-blue-800 mt-0.5">0,00</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-center">
+            <div class="text-xs font-semibold text-slate-600">Phần I (18 câu)</div>
+            <div id="scorePart1" class="text-lg sm:text-xl font-bold text-slate-800 mt-1">0,00 đ</div>
+            <div id="correctPart1" class="text-[11px] text-slate-500">Đúng 0/18</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-center">
+            <div class="text-xs font-semibold text-slate-600">Phần II (4 câu)</div>
+            <div id="scorePart2" class="text-lg sm:text-xl font-bold text-slate-800 mt-1">0,00 đ</div>
+            <div id="correctPart2" class="text-[11px] text-slate-500">0/16 ý đúng</div>
+          </div>
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl px-4 py-3 text-center">
+            <div class="text-xs font-semibold text-slate-600">Phần III (6 câu)</div>
+            <div id="scorePart3" class="text-lg sm:text-xl font-bold text-slate-800 mt-1">0,00 đ</div>
+            <div id="correctPart3" class="text-[11px] text-slate-500">Đúng 0/6</div>
+          </div>
+        </div>
+      </div>
+
+      <div class="mt-4 pt-4 border-t border-slate-100 flex flex-wrap items-center justify-between gap-3">
+        <div class="text-xs sm:text-sm text-slate-600">
+          Kéo xuống bên dưới để xem chi tiết đáp án đúng/sai và lời giải đầy đủ cho từng câu hỏi.
+        </div>
+        <button id="btnRetakeExam" type="button"
+          class="px-4 py-2 rounded-xl bg-slate-800 hover:bg-slate-900 text-white text-xs sm:text-sm font-bold transition cursor-pointer">
+          Làm lại đề thi này
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- MAIN CONTENT LAYOUT -->
+  <main class="max-w-7xl w-full mx-auto px-3 sm:px-6 py-5 flex-1 grid grid-cols-1 lg:grid-cols-12 gap-5 items-start">
+
+    <!-- LEFT COLUMN: EXAM PAPER (8 cols on lg) -->
+    <div class="lg:col-span-8 space-y-6">
+
+      <!-- Official Header Card -->
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-5 sm:p-6">
+        <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 text-center border-b border-slate-200 pb-4">
+          <div>
+            <p class="text-xs sm:text-sm font-bold uppercase text-slate-700">SỞ GIÁO DỤC VÀ ĐÀO TẠO</p>
+            <p class="text-xs sm:text-sm font-extrabold uppercase text-slate-900">TỈNH TUYÊN QUANG</p>
+            <div class="w-24 h-0.5 bg-slate-800 mx-auto my-1.5"></div>
+            <p class="text-xs font-bold uppercase text-slate-800">ĐỀ CHÍNH THỨC</p>
+            <p class="text-xs italic text-slate-500 mt-0.5">(Đề thi có 04 trang)</p>
+          </div>
+          <div>
+            <p class="text-xs sm:text-sm font-extrabold uppercase text-slate-900">ĐỀ THI THỬ TỐT NGHIỆP THPT LẦN 1</p>
+            <p class="text-xs sm:text-sm font-bold uppercase text-slate-800">NĂM HỌC 2025 - 2026</p>
+            <p class="text-xs sm:text-sm font-bold text-slate-800 mt-1">Môn thi: HÓA HỌC</p>
+            <p class="text-xs italic text-slate-600 mt-0.5">Thời gian làm bài: 50 phút (không kể thời gian phát đề)</p>
+          </div>
+        </div>
+        <div class="mt-3 flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
+          <span>Cho biết nguyên tử khối của các nguyên tố: H = 1; C = 12; N = 14; O = 16; Na = 23; Al = 27; S = 32; Ca = 40; Cu = 64; Zn = 65; Br = 80.</span>
+        </div>
+      </div>
+
+      <!-- PART I CONTAINER -->
+      <div class="space-y-4">
+        <div class="bg-blue-900 text-white rounded-2xl px-5 py-3.5 shadow-sm">
+          <h2 class="font-bold text-sm sm:text-base">
+            PHẦN I. Câu trắc nghiệm nhiều phương án lựa chọn.
+          </h2>
+          <p class="text-xs sm:text-sm text-blue-100 mt-0.5">
+            Thí sinh trả lời từ câu 1 đến câu 18. Mỗi câu hỏi thí sinh chỉ chọn một phương án.
+          </p>
+        </div>
+        <div id="part1Questions" class="space-y-4"></div>
+      </div>
+
+      <!-- PART II CONTAINER -->
+      <div class="space-y-4">
+        <div class="bg-indigo-900 text-white rounded-2xl px-5 py-3.5 shadow-sm">
+          <h2 class="font-bold text-sm sm:text-base">
+            PHẦN II. Phần trắc nghiệm trả lời đúng sai.
+          </h2>
+          <p class="text-xs sm:text-sm text-indigo-100 mt-0.5">
+            Thí sinh trả lời từ Câu 19 đến Câu 22. Trong mỗi ý a), b), c), d) ở mỗi câu, thí sinh chọn đúng hoặc sai.
+          </p>
+        </div>
+        <div id="part2Questions" class="space-y-4"></div>
+      </div>
+
+      <!-- PART III CONTAINER -->
+      <div class="space-y-4">
+        <div class="bg-teal-900 text-white rounded-2xl px-5 py-3.5 shadow-sm">
+          <h2 class="font-bold text-sm sm:text-base">
+            PHẦN III. Phần trắc nghiệm trả lời ngắn.
+          </h2>
+          <p class="text-xs sm:text-sm text-teal-100 mt-0.5">
+            Thí sinh trả lời từ Câu 23 đến Câu 28.
+          </p>
+        </div>
+        <div id="part3Questions" class="space-y-4"></div>
+      </div>
+
+      <div class="text-center py-4 text-sm font-bold text-slate-500 tracking-widest">
+        --- HẾT ---
+      </div>
+    </div>
+
+    <!-- RIGHT COLUMN: STICKY NAVIGATION PALETTE (4 cols on lg) -->
+    <aside class="lg:col-span-4 lg:sticky lg:top-20 space-y-4 no-print">
+      <div class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-5">
+        <div class="flex items-center justify-between border-b border-slate-100 pb-3 mb-3">
+          <h3 class="font-bold text-sm sm:text-base text-slate-800">Bảng câu hỏi</h3>
+          <span id="progressBadge" class="text-xs font-bold px-2.5 py-1 rounded-full bg-blue-50 text-blue-700">
+            Đã làm: 0/28
+          </span>
+        </div>
+
+        <!-- Legend -->
+        <div class="flex flex-wrap items-center gap-3 text-[11px] text-slate-600 mb-4">
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-slate-100 border border-slate-300 inline-block"></span>
+            <span>Chưa làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-blue-600 inline-block"></span>
+            <span>Đã làm</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-emerald-500 inline-block"></span>
+            <span>Đúng</span>
+          </div>
+          <div class="flex items-center gap-1.5">
+            <span class="w-3.5 h-3.5 rounded bg-rose-500 inline-block"></span>
+            <span>Sai</span>
+          </div>
+        </div>
+
+        <!-- Part I Palette -->
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần I (Câu 1 - 18)</div>
+          <div id="palettePart1" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <!-- Part II Palette -->
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần II (Câu 19 - 22)</div>
+          <div id="palettePart2" class="grid grid-cols-4 gap-1.5"></div>
+        </div>
+
+        <!-- Part III Palette -->
+        <div class="mb-4">
+          <div class="text-xs font-bold text-slate-500 uppercase tracking-wider mb-2">Phần III (Câu 23 - 28)</div>
+          <div id="palettePart3" class="grid grid-cols-6 gap-1.5"></div>
+        </div>
+
+        <button id="btnSubmitSide" type="button"
+          class="w-full py-2.5 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold text-sm shadow-sm transition cursor-pointer">
+          Nộp bài &amp; Chấm điểm
+        </button>
+      </div>
+    </aside>
+
+  </main>
+
+  <!-- JAVASCRIPT DATA & LOGIC -->
+  <script>
+    // =========================================================================
+    // 1. HỆ THỐNG HÌNH VẼ SVG CHUẨN XÁC THEO TỪNG CHI TIẾT ĐỀ GỐC
+    // =========================================================================
+    const SVG_ASSETS = {
+      // Câu 2C: Công thức cấu tạo đoạn mạch phân tử amylose (3 vòng pyranose, nét đậm đáy C2-C3, liên kết tím sẫm, ngoặc vuông [ ... ]_600)
+      amylose: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 740 225" class="w-full max-w-[650px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .atom { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #111827; }
+              .atom-sub { font-size: 12px; }
+              .atom-purple { font-family: Arial, Helvetica, sans-serif; font-size: 16px; font-weight: 700; fill: #6b2158; }
+              .bond { stroke: #111827; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+              .bond-purple { stroke: #6b2158; stroke-width: 2.4; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+              .bond-thick { stroke: #111827; stroke-width: 4.5; stroke-linecap: round; fill: none; }
+              .bracket { stroke: #111827; stroke-width: 3; fill: none; }
+            </style>
+
+            <!-- ========== VÒNG 1 (BÊN TRÁI) ========== -->
+            <!-- C5(65,75) -> O(122,75) -> C1(162,115) -> C2(138,155) -> C3(78,155) -> C4(42,115) -> C5(65,75) -->
+            <polyline points="65,75 112,75" class="bond" />
+            <text x="116" y="81" class="atom">O</text>
+            <polyline points="132,83 162,115 138,155" class="bond" />
+            <line x1="138" y1="155" x2="78" y2="155" class="bond-thick" />
+            <polyline points="78,155 42,115 65,75" class="bond" />
+
+            <!-- Nhóm -CH2OH trên C5 -->
+            <line x1="65" y1="75" x2="65" y2="38" class="bond" />
+            <text x="56" y="31" class="atom">CH<tspan dy="4" class="atom-sub">2</tspan><tspan dy="-4">OH OH</tspan></text>
+
+            <!-- Nhóm OH trái ở C4 (tím sẫm như hình gốc) -->
+            <line x1="42" y1="115" x2="42" y2="152" class="bond-purple" />
+            <text x="24" y="170" class="atom">OH</text>
+
+            <!-- Nhóm OH trong/trên ở C3 -->
+            <line x1="78" y1="155" x2="78" y2="122" class="bond" />
+            <text x="67" y="116" class="atom">OH</text>
+
+            <!-- Nhóm OH dưới ở C2 -->
+            <line x1="138" y1="155" x2="138" y2="188" class="bond" />
+            <text x="127" y="206" class="atom">OH</text>
+
+            <!-- Liên kết alpha-1,4-glycoside từ C1 vòng 1 qua O đến C4 vòng 2 -->
+            <line x1="162" y1="115" x2="210" y2="145" class="bond-purple" />
+            <text x="213" y="155" class="atom-purple">O</text>
+            <line x1="230" y1="145" x2="275" y2="115" class="bond-purple" />
+
+            <!-- Dấu ngoặc vuông mở [ -->
+            <polyline points="268,42 252,42 252,188 268,188" class="bracket" />
+
+            <!-- ========== VÒNG 2 (Ở GIỮA TRONG NGOẶC) ========== -->
+            <!-- C5(298,75) -> O(355,75) -> C1(395,115) -> C2(371,155) -> C3(311,155) -> C4(275,115) -> C5(298,75) -->
+            <polyline points="298,75 345,75" class="bond" />
+            <text x="349" y="81" class="atom">O</text>
+            <polyline points="365,83 395,115 371,155" class="bond" />
+            <line x1="371" y1="155" x2="311" y2="155" class="bond-thick" />
+            <polyline points="311,155 275,115 298,75" class="bond" />
+
+            <!-- Nhóm -CH2OH trên C5 -->
+            <line x1="298" y1="75" x2="298" y2="38" class="bond" />
+            <text x="289" y="31" class="atom">CH<tspan dy="4" class="atom-sub">2</tspan><tspan dy="-4">OH</tspan></text>
+
+            <!-- Nhóm OH ở C3 (hướng lên trong vòng như ảnh gốc) -->
+            <line x1="311" y1="155" x2="311" y2="122" class="bond" />
+            <text x="300" y="116" class="atom">OH</text>
+
+            <!-- Nhóm OH ở C2 (hướng xuống dưới) -->
+            <line x1="371" y1="155" x2="371" y2="188" class="bond" />
+            <text x="360" y="206" class="atom">OH</text>
+
+            <!-- Liên kết alpha-1,4-glycoside từ C1 vòng 2 qua O đến C4 vòng 3 -->
+            <line x1="395" y1="115" x2="443" y2="145" class="bond-purple" />
+            <text x="446" y="155" class="atom-purple">O</text>
+            <line x1="463" y1="145" x2="508" y2="115" class="bond-purple" />
+
+            <!-- Dấu ngoặc vuông đóng ] và chỉ số 600 -->
+            <polyline points="468,42 484,42 484,188 468,188" class="bracket" />
+            <text x="491" y="198" class="atom">600</text>
+
+            <!-- ========== VÒNG 3 (BÊN PHẢI) ========== -->
+            <!-- C5(531,75) -> O(588,75) -> C1(628,115) -> C2(604,155) -> C3(544,155) -> C4(508,115) -> C5(531,75) -->
+            <polyline points="531,75 578,75" class="bond" />
+            <text x="582" y="81" class="atom">O</text>
+            <polyline points="598,83 628,115 604,155" class="bond" />
+            <line x1="604" y1="155" x2="544" y2="155" class="bond-thick" />
+            <polyline points="544,155 508,115 531,75" class="bond" />
+
+            <!-- Nhóm -CH2OH trên C5 -->
+            <line x1="531" y1="75" x2="531" y2="38" class="bond" />
+            <text x="522" y="31" class="atom">CH<tspan dy="4" class="atom-sub">2</tspan><tspan dy="-4">OH</tspan></text>
+
+            <!-- Nhóm OH ở C3 (hướng lên trong vòng như ảnh gốc) -->
+            <line x1="544" y1="155" x2="544" y2="122" class="bond" />
+            <text x="533" y="116" class="atom">OH</text>
+
+            <!-- Nhóm OH ở C2 (hướng xuống dưới) -->
+            <line x1="604" y1="155" x2="604" y2="188" class="bond" />
+            <text x="593" y="206" class="atom">OH</text>
+
+            <!-- Nhóm OH ở C1 (bên phải quay xuống dưới) -->
+            <line x1="628" y1="115" x2="646" y2="152" class="bond-purple" />
+            <text x="636" y="170" class="atom">OH</text>
+          </svg>
+        </div>
+      `,
+
+      // Câu 3: Cơ chế phản ứng thủy phân 2-bromo-2-methylpropane theo 2 giai đoạn
+      mechanism_sn1: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 700 215" class="w-full max-w-[620px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <marker id="arrowBlack" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 z" fill="#111827" />
+              </marker>
+              <marker id="arrowCurved" markerWidth="8" markerHeight="8" refX="6" refY="4" orient="auto">
+                <path d="M0,1 L7,4 L0,7 z" fill="#111827" />
+              </marker>
+            </defs>
+            <style>
+              .m-text { font-family: 'Times New Roman', Times, serif; font-size: 20px; fill: #111827; }
+              .m-sub { font-size: 14px; }
+              .m-delta { font-family: 'Times New Roman', Times, serif; font-size: 16px; fill: #111827; }
+              .m-red { font-family: 'Times New Roman', Times, serif; font-size: 20px; fill: #b91c1c; }
+              .m-bond { stroke: #111827; stroke-width: 1.8; fill: none; }
+            </style>
+
+            <!-- ===== CHẤT ĐẦU: (CH3)3C-Br ===== -->
+            <text x="46" y="34" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+            <line x1="62" y1="42" x2="62" y2="96" class="m-bond" />
+
+            <!-- Liên kết xuống trái CH3 -->
+            <line x1="62" y1="96" x2="36" y2="152" class="m-bond" />
+            <text x="12" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <!-- Liên kết xuống phải CH3 -->
+            <line x1="62" y1="96" x2="88" y2="152" class="m-bond" />
+            <text x="76" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <!-- Liên kết ngang đến Br -->
+            <line x1="62" y1="96" x2="145" y2="96" class="m-bond" />
+            <text x="152" y="102" class="m-text">Br</text>
+
+            <!-- Điện tích riêng phần delta+ và delta- -->
+            <text x="69" y="84" class="m-delta">δ<tspan dy="-5" font-size="13">+</tspan></text>
+            <text x="153" y="79" class="m-delta">δ<tspan dy="-5" font-size="13">−</tspan></text>
+
+            <!-- Mũi tên giai đoạn 1 -->
+            <line x1="185" y1="96" x2="265" y2="96" class="m-bond" marker-end="url(#arrowBlack)" />
+            <text x="202" y="122" class="m-text">- Br<tspan dy="-6" font-size="14">−</tspan></text>
+
+            <!-- ===== CHẤT TRUNG GIAN: CARBOCATION (CH3)3C+ ===== -->
+            <text x="292" y="34" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+            <line x1="308" y1="42" x2="308" y2="96" class="m-bond" />
+
+            <line x1="308" y1="96" x2="282" y2="152" class="m-bond" />
+            <text x="258" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <line x1="308" y1="96" x2="334" y2="152" class="m-bond" />
+            <text x="322" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <!-- Dấu + trên C trung gian -->
+            <text x="314" y="96" class="m-text" font-weight="bold">+</text>
+
+            <!-- Ion -OH màu đỏ và mũi tên cong tấn công -->
+            <text x="415" y="75" class="m-red"><tspan dy="-6" font-size="15">−</tspan><tspan dy="6">OH</tspan></text>
+            <path d="M 412,56 Q 360,25 322,82" stroke="#111827" stroke-width="1.6" fill="none" marker-end="url(#arrowCurved)" />
+
+            <!-- Mũi tên giai đoạn 2 -->
+            <line x1="402" y1="96" x2="495" y2="96" class="m-bond" marker-end="url(#arrowBlack)" />
+
+            <!-- ===== SẢN PHẨM: (CH3)3C-OH ===== -->
+            <text x="524" y="34" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+            <line x1="540" y1="42" x2="540" y2="96" class="m-bond" />
+
+            <line x1="540" y1="96" x2="514" y2="152" class="m-bond" />
+            <text x="490" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <line x1="540" y1="96" x2="566" y2="152" class="m-bond" />
+            <text x="554" y="174" class="m-text">CH<tspan dy="4" class="m-sub">3</tspan></text>
+
+            <line x1="540" y1="96" x2="625" y2="96" class="m-bond" />
+            <text x="631" y="102" class="m-red">OH</text>
+          </svg>
+        </div>
+      `,
+
+      // Câu 9: Công thức cấu tạo dạng khung của Salbutamol (y nguyên hình trang 2)
+      salbutamol: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 430 190" class="w-full max-w-[380px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .s-atom { font-family: Arial, Helvetica, sans-serif; font-size: 20px; fill: #1e3a5f; font-weight: 500; }
+              .s-bond { stroke: #1e3a5f; stroke-width: 2.3; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+            </style>
+
+            <!-- Vòng benzen 6 cạnh: đỉnh trên(165,65), trên-phải(205,88), dưới-phải(205,134), đáy(165,157), dưới-trái(125,134), trên-trái(125,88) -->
+            <polygon points="165,65 205,88 205,134 165,157 125,134 125,88" class="s-bond" />
+            <!-- 3 liên kết đôi bên trong vòng -->
+            <line x1="165" y1="73" x2="198" y2="92" class="s-bond" />
+            <line x1="198" y1="130" x2="165" y2="149" class="s-bond" />
+            <line x1="132" y1="130" x2="132" y2="92" class="s-bond" />
+
+            <!-- Nhánh trên-trái (C3): -CH2-OH -->
+            <polyline points="125,88 86,65 55,83" class="s-bond" />
+            <text x="18" y="96" class="s-atom">HO</text>
+
+            <!-- Nhánh dưới-trái (C4): -OH -->
+            <line x1="125" y1="134" x2="94" y2="152" class="s-bond" />
+            <text x="58" y="168" class="s-atom">HO</text>
+
+            <!-- Nhánh phải (C1): -CH(OH)-CH2-NH-C(CH3)3 -->
+            <polyline points="205,88 245,65 285,88 313,72" class="s-bond" />
+            <!-- Nhóm OH hướng lên tại C benzylic -->
+            <line x1="245" y1="65" x2="245" y2="32" class="s-bond" />
+            <text x="237" y="25" class="s-atom">OH</text>
+
+            <!-- Nhóm NH -->
+            <text x="317" y="53" class="s-atom">H</text>
+            <text x="317" y="73" class="s-atom">N</text>
+
+            <!-- Nối từ N đến C trung tâm của tert-butyl (365,88) -->
+            <line x1="337" y1="72" x2="365" y2="88" class="s-bond" />
+            <!-- 3 nhánh methyl của tert-butyl -->
+            <line x1="365" y1="88" x2="388" y2="48" class="s-bond" />
+            <line x1="365" y1="88" x2="405" y2="111" class="s-bond" />
+            <line x1="365" y1="88" x2="342" y2="128" class="s-bond" />
+          </svg>
+        </div>
+      `,
+
+      // Câu 14: Phương trình điều chế Methyl salicylate (y nguyên hình trang 3)
+      methyl_salicylate: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 760 190" class="w-full max-w-[680px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .ms-atom { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #111827; font-weight: 500; }
+              .ms-red { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #dc2626; font-weight: 500; }
+              .ms-sub { font-size: 12px; }
+              .ms-bond { stroke: #111827; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; fill: none; }
+              .ms-cond { font-family: Arial, Helvetica, sans-serif; font-size: 14px; fill: #111827; }
+            </style>
+
+            <!-- ===== SALICYLIC ACID ===== -->
+            <polygon points="65,75 103,97 103,141 65,163 27,141 27,97" class="ms-bond" />
+            <line x1="65" y1="82" x2="96" y2="100" class="ms-bond" />
+            <line x1="96" y1="138" x2="65" y2="156" class="ms-bond" />
+            <line x1="34" y1="138" x2="34" y2="100" class="ms-bond" />
+
+            <!-- Nhóm -OH trên đỉnh C1 (màu đỏ như hình gốc) -->
+            <line x1="65" y1="75" x2="65" y2="43" class="ms-bond" />
+            <text x="58" y="36" class="ms-red">OH</text>
+
+            <!-- Nhóm -COOH ở vị trí ortho (C2) -->
+            <line x1="103" y1="97" x2="141" y2="75" class="ms-bond" />
+            <!-- C=O hướng lên -->
+            <line x1="138" y1="76" x2="138" y2="43" class="ms-bond" />
+            <line x1="144" y1="76" x2="144" y2="43" class="ms-bond" />
+            <text x="135" y="36" class="ms-red">O</text>
+            <!-- C-OH hướng xuống phải -->
+            <line x1="141" y1="75" x2="169" y2="91" class="ms-bond" />
+            <text x="173" y="99" class="ms-red">OH</text>
+
+            <!-- Dấu + và CH3OH -->
+            <text x="215" y="100" class="ms-atom">+</text>
+            <text x="252" y="100" class="ms-atom">CH<tspan dy="4" class="ms-sub">3</tspan><tspan dy="-4">OH</tspan></text>
+
+            <!-- Mũi tên thuận nghịch và điều kiện -->
+            <text x="355" y="75" class="ms-cond">H<tspan dy="3" font-size="11">2</tspan><tspan dy="-3">SO</tspan><tspan dy="3" font-size="11">4 đặc</tspan><tspan dy="-3"> , t°</tspan></text>
+            <line x1="335" y1="91" x2="465" y2="91" class="ms-bond" />
+            <polyline points="455,86 465,91" class="ms-bond" />
+            <line x1="335" y1="97" x2="465" y2="97" class="ms-bond" />
+            <polyline points="345,102 335,97" class="ms-bond" />
+
+            <!-- ===== METHYL SALICYLATE ===== -->
+            <polygon points="525,75 563,97 563,141 525,163 487,141 487,97" class="ms-bond" />
+            <line x1="525" y1="82" x2="556" y2="100" class="ms-bond" />
+            <line x1="556" y1="138" x2="525" y2="156" class="ms-bond" />
+            <line x1="494" y1="138" x2="494" y2="100" class="ms-bond" />
+
+            <!-- Nhóm -OH trên đỉnh C1 (màu đỏ) -->
+            <line x1="525" y1="75" x2="525" y2="43" class="ms-bond" />
+            <text x="518" y="36" class="ms-red">OH</text>
+
+            <!-- Nhóm -COOCH3 ở vị trí ortho (C2) -->
+            <line x1="563" y1="97" x2="601" y2="75" class="ms-bond" />
+            <!-- C=O hướng lên -->
+            <line x1="598" y1="76" x2="598" y2="43" class="ms-bond" />
+            <line x1="604" y1="76" x2="604" y2="43" class="ms-bond" />
+            <text x="595" y="36" class="ms-red">O</text>
+            <!-- C-OCH3 hướng xuống phải -->
+            <line x1="601" y1="75" x2="629" y2="91" class="ms-bond" />
+            <text x="633" y="99" class="ms-atom">OCH<tspan dy="4" class="ms-sub">3</tspan></text>
+
+            <!-- Dấu + và H2O màu đỏ -->
+            <text x="698" y="100" class="ms-atom">+</text>
+            <text x="722" y="100" class="ms-red">H<tspan dy="4" class="ms-sub">2</tspan><tspan dy="-4">O</tspan></text>
+          </svg>
+        </div>
+      `,
+
+      // Câu 15-18: Sơ đồ lò nung luyện kẽm (y nguyên hình trang 4)
+      zinc_furnace: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 460 440" class="w-full max-w-[380px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <linearGradient id="fireGrad" x1="0" y1="1" x2="0" y2="0">
+                <stop offset="0%" stop-color="#f97316" />
+                <stop offset="45%" stop-color="#ef4444" />
+                <stop offset="85%" stop-color="#991b1b" />
+                <stop offset="100%" stop-color="#4b5563" />
+              </linearGradient>
+              <linearGradient id="wallGrad" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stop-color="#b45309" />
+                <stop offset="50%" stop-color="#d97706" />
+                <stop offset="100%" stop-color="#92400e" />
+              </linearGradient>
+              <marker id="arrowGray" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="#475569" />
+              </marker>
+              <marker id="arrowRed" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="#dc2626" />
+              </marker>
+              <marker id="arrowDark" markerWidth="7" markerHeight="7" refX="6" refY="3.5" orient="auto">
+                <path d="M0,0.5 L6,3.5 L0,6.5 z" fill="#1e293b" />
+              </marker>
+            </defs>
+            <style>
+              .f-label { font-family: Arial, Helvetica, sans-serif; font-size: 16px; fill: #111827; font-weight: 500; }
+              .f-sub { font-size: 12px; }
+            </style>
+
+            <!-- Nhãn trên cùng: Hỗn hợp ZnO + C -->
+            <text x="150" y="25" class="f-label">Hỗn hợp ZnO + C</text>
+
+            <!-- Phễu nạp liệu trên đỉnh -->
+            <polygon points="192,36 268,36 254,68 206,68" fill="#cbd5e1" stroke="#334155" stroke-width="2" />
+            <!-- Hạt liệu trong phễu -->
+            <circle cx="215" cy="46" r="4" fill="#334155" />
+            <circle cx="228" cy="48" r="5" fill="#64748b" />
+            <circle cx="242" cy="45" r="4" fill="#1e293b" />
+            <circle cx="222" cy="56" r="4.5" fill="#1e293b" />
+            <circle cx="236" cy="57" r="4" fill="#475569" />
+            <!-- Chuông nạp liệu -->
+            <line x1="230" y1="32" x2="230" y2="78" stroke="#334155" stroke-width="3" />
+            <polygon points="212,84 248,84 240,74 220,74" fill="#94a3b8" stroke="#334155" stroke-width="2" />
+
+            <!-- Ống thoát khí bên trái và Cửa sổ 1 -->
+            <path d="M 162,102 L 95,102 L 95,90 L 42,106 L 95,122 L 95,112 L 106,112 L 106,158 L 116,158 L 116,112 L 160,112" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+            <!-- Luồng khí màu xám thoát ra -->
+            <path d="M 162,107 L 60,107" stroke="#64748b" stroke-width="4" marker-end="url(#arrowGray)" />
+            <path d="M 111,110 L 111,152" stroke="#94a3b8" stroke-width="3" />
+            <text x="58" y="182" class="f-label">Cửa sổ 1</text>
+
+            <!-- Ống bên phải -->
+            <path d="M 298,102 L 368,102 L 368,85 L 385,85 L 385,114 L 300,114" fill="#64748b" stroke="#334155" stroke-width="1.8" />
+
+            <!-- Thân lò nung (tường gạch chịu lửa) -->
+            <polygon points="168,72 292,72 325,315 292,355 292,395 168,395 168,355 135,315" fill="url(#wallGrad)" stroke="#334155" stroke-width="2.5" />
+
+            <!-- Lòng lò bên trong -->
+            <polygon points="180,82 280,82 308,310 278,348 278,385 182,385 182,348 152,310" fill="url(#fireGrad)" stroke="#451a03" stroke-width="1.5" />
+
+            <!-- Lớp hỗn hợp ZnO + C ở giữa lò -->
+            <polygon points="172,165 288,165 304,275 156,275" fill="#4b5563" opacity="0.92" />
+            <!-- Các hạt liệu rơi và xếp lớp -->
+            <g fill="#1f2937">
+              <circle cx="222" cy="100" r="3.5" /><circle cx="238" cy="108" r="4" /><circle cx="226" cy="122" r="3" />
+              <circle cx="235" cy="135" r="4.5" /><circle cx="218" cy="148" r="3.5" /><circle cx="242" cy="154" r="3" />
+              <circle cx="185" cy="182" r="5" /><circle cx="205" cy="190" r="6" /><circle cx="255" cy="185" r="5" />
+              <circle cx="275" cy="200" r="5.5" /><circle cx="178" cy="215" r="6" /><circle cx="215" cy="225" r="5" />
+              <circle cx="245" cy="235" r="6" /><circle cx="282" cy="245" r="5" /><circle cx="170" cy="255" r="6" />
+              <circle cx="200" cy="262" r="5.5" /><circle cx="265" cy="264" r="5" />
+            </g>
+            <g fill="#9ca3af">
+              <circle cx="232" cy="95" r="3" /><circle cx="216" cy="115" r="3.5" /><circle cx="230" cy="145" r="3" />
+              <circle cx="195" cy="178" r="4" /><circle cx="240" cy="180" r="4.5" /><circle cx="268" cy="182" r="4" />
+              <circle cx="192" cy="208" r="4.5" /><circle cx="230" cy="210" r="4" /><circle cx="262" cy="220" r="4.5" />
+              <circle cx="185" cy="242" r="4.5" /><circle cx="225" cy="252" r="4" /><circle cx="288" cy="262" r="4" />
+            </g>
+
+            <!-- Chú thích mũi tên chỉ vào giữa lò: Hỗn hợp ZnO + C -->
+            <line x1="322" y1="220" x2="262" y2="202" stroke="#111827" stroke-width="1.8" marker-end="url(#arrowDark)" />
+            <text x="326" y="222" class="f-label">Hỗn hợp</text>
+            <text x="326" y="242" class="f-label">ZnO + C</text>
+
+            <!-- Hai ống thổi không khí nóng hai bên đáy -->
+            <rect x="92" y="335" width="76" height="10" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+            <line x1="96" y1="340" x2="152" y2="340" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)" />
+            <path d="M 185,342 Q 208,336 218,312" stroke="#dc2626" stroke-width="3" fill="none" marker-end="url(#arrowRed)" />
+            <text x="16" y="335" class="f-label">Không</text>
+            <text x="16" y="355" class="f-label">khí nóng</text>
+
+            <rect x="292" y="335" width="60" height="10" fill="#94a3b8" stroke="#334155" stroke-width="1.5" />
+            <line x1="348" y1="340" x2="302" y2="340" stroke="#dc2626" stroke-width="3" marker-end="url(#arrowRed)" />
+            <path d="M 275,342 Q 252,336 242,312" stroke="#dc2626" stroke-width="3" fill="none" marker-end="url(#arrowRed)" />
+            <text x="355" y="344" class="f-label">Không khí nóng</text>
+
+            <!-- Đáy lò chứa kim loại lỏng và Cửa sổ 2 -->
+            <rect x="182" y="365" width="96" height="20" fill="#78350f" />
+            <path d="M 182,365 Q 205,358 230,362 Q 255,366 278,362 L 278,368 L 182,368 Z" fill="#f59e0b" />
+            <!-- Rãnh tháo Cửa sổ 2 bên phải -->
+            <path d="M 278,365 L 315,365 L 325,388 L 316,392 L 308,373 L 278,373 Z" fill="#d97706" stroke="#334155" stroke-width="1.5" />
+            <!-- Khay hứng bên dưới -->
+            <polygon points="300,396 344,396 336,414 308,414" fill="#cbd5e1" stroke="#334155" stroke-width="1.8" />
+            <polygon points="304,400 340,400 335,412 309,412" fill="#f59e0b" />
+
+            <!-- Chú thích Cửa sổ 2 -->
+            <line x1="346" y1="373" x2="318" y2="373" stroke="#111827" stroke-width="1.8" marker-end="url(#arrowDark)" />
+            <text x="352" y="378" class="f-label">Cửa sổ 2</text>
+          </svg>
+        </div>
+      `,
+
+      // Câu 19: Ống thủy tinh chữ U nhúng thanh Zn và thanh Cu nối dây dẫn (y nguyên hình trang 5)
+      u_tube: `
+        <div class="my-3 overflow-x-auto bg-white p-3 rounded-xl border border-slate-200 flex justify-center">
+          <svg viewBox="0 0 280 265" class="w-full max-w-[230px] h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <style>
+              .u-label { font-family: 'Times New Roman', Times, serif; font-size: 20px; fill: #111827; }
+            </style>
+
+            <!-- Dung dịch màu xám nhạt bên trong ống chữ U -->
+            <path d="M 65,85 L 98,85 L 98,175 A 42,42 0 0,0 182,175 L 182,85 L 215,85 L 215,175 A 75,75 0 0,1 65,175 Z"
+              fill="#d1d5db" stroke="none" />
+
+            <!-- Thành ống thủy tinh chữ U -->
+            <path d="M 65,55 L 65,175 A 75,75 0 0,0 215,175 L 215,55"
+              fill="none" stroke="#1f2937" stroke-width="2" />
+            <path d="M 98,55 L 98,175 A 42,42 0 0,0 182,175 L 182,55"
+              fill="none" stroke="#1f2937" stroke-width="2" />
+
+            <!-- Miệng trên hai nhánh -->
+            <line x1="60" y1="55" x2="103" y2="55" stroke="#1f2937" stroke-width="2" />
+            <line x1="177" y1="55" x2="220" y2="55" stroke="#1f2937" stroke-width="2" />
+
+            <!-- Thanh Zn bên trái (màu trắng viền đen) -->
+            <rect x="78" y="25" width="7" height="175" fill="#ffffff" stroke="#111827" stroke-width="1.5" />
+            <text x="45" y="34" class="u-label">Zn</text>
+
+            <!-- Thanh Cu bên phải (màu xám đậm) -->
+            <rect x="195" y="25" width="7" height="175" fill="#4b5563" stroke="#111827" stroke-width="1.5" />
+            <text x="212" y="34" class="u-label">Cu</text>
+
+            <!-- Dây dẫn uốn lượn nối hai đầu điện cực -->
+            <path d="M 81.5,25 C 95,12 110,22 125,15 C 140,8 155,22 172,14 C 184,9 192,18 198.5,25"
+              fill="none" stroke="#374151" stroke-width="1.6" />
+          </svg>
+        </div>
+      `,
+
+      // Câu 22: Hai biểu tượng tái chế nhựa số 2 (HDPE) và số 3 (PVC) (y nguyên hình trang 6)
+      plastic_codes: `
+        <div class="my-3 bg-white p-3 rounded-xl border border-slate-200 flex justify-center items-center gap-8">
+          <!-- Kí hiệu 2 HDPE -->
+          <svg viewBox="0 0 110 125" class="w-24 h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Cạnh trên phải -->
+              <path d="M 46,24 L 55,10 L 76,44" />
+              <polyline points="64,43 76,45 80,33" />
+              <!-- Cạnh dưới -->
+              <path d="M 84,60 L 94,78 L 54,78" />
+              <polyline points="62,69 53,78 62,87" />
+              <!-- Cạnh trái -->
+              <path d="M 36,78 L 16,78 L 36,42" />
+              <polyline points="24,44 36,41 40,53" />
+            </g>
+            <text x="55" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#1e293b">2</text>
+            <text x="55" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="20" fill="#1e293b">HDPE</text>
+          </svg>
+
+          <!-- Kí hiệu 3 PVC -->
+          <svg viewBox="0 0 110 125" class="w-24 h-auto select-none" xmlns="http://www.w3.org/2000/svg">
+            <g fill="none" stroke="#1e293b" stroke-width="6.5" stroke-linecap="round" stroke-linejoin="round">
+              <!-- Cạnh trên phải -->
+              <path d="M 46,24 L 55,10 L 76,44" />
+              <polyline points="64,43 76,45 80,33" />
+              <!-- Cạnh dưới -->
+              <path d="M 84,60 L 94,78 L 54,78" />
+              <polyline points="62,69 53,78 62,87" />
+              <!-- Cạnh trái -->
+              <path d="M 36,78 L 16,78 L 36,42" />
+              <polyline points="24,44 36,41 40,53" />
+            </g>
+            <text x="55" y="61" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="22" fill="#1e293b">3</text>
+            <text x="55" y="112" text-anchor="middle" font-family="Arial, sans-serif" font-weight="800" font-size="20" fill="#1e293b">PVC</text>
+          </svg>
+        </div>
+      `
+    };
+
+    // =========================================================================
+    // 2. DỮ LIỆU NGUYÊN VĂN 28 CÂU HỎI VÀ LỜI GIẢI CHI TIẾT
+    // =========================================================================
+    const EXAM_DATA = {
+      part1: [
+        {
+          id: 1,
+          text: `Acquy chì là loại pin sạc lâu đời nhất, có nguyên tắc hoạt động như pin điện hóa. Cực dương làm từ Pb được phủ PbO<span class="chem-sub">2</span> và cực âm làm từ Pb nguyên chất dạng xốp, hai điện cực cùng nhúng vào dung dịch H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> nồng độ 38%. Phản ứng xảy ra khi acquy xả điện là<br/>
+          <div class="my-1.5 font-medium text-center">Pb(<i>s</i>) + PbO<span class="chem-sub">2</span>(<i>s</i>) + 2H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span>(<i>aq</i>) &rarr; 2PbSO<span class="chem-sub">4</span>(<i>s</i>) + 2H<span class="chem-sub">2</span>O(<i>l</i>)</div>
+          Biết rằng PbSO<span class="chem-sub">4</span> sinh ra từ điện cực nào đều bám hết vào điện cực đó.<br/>
+          Phát biểu nào sau đây đúng?`,
+          options: {
+            A: `Khi acquy xả điện, khối lượng các điện cực đều tăng.`,
+            B: `Tại anode, Pb bị khử và tạo thành PbSO<span class="chem-sub">4</span>.`,
+            C: `Khi acquy xả điện, nồng độ H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> tăng.`,
+            D: `Tại cathode, PbO<span class="chem-sub">2</span> bị oxi hóa và tạo thành PbSO<span class="chem-sub">4</span>.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A đúng:</strong> Tại cực âm (anode): Pb(<i>s</i>) + SO<span class="chem-sub">4</span><span class="chem-sup">2&minus;</span>(<i>aq</i>) &rarr; PbSO<span class="chem-sub">4</span>(<i>s</i>) + 2e (khối lượng tăng thêm 96 g/mol). Tại cực dương (cathode): PbO<span class="chem-sub">2</span>(<i>s</i>) + 4H<span class="chem-sup">+</span>(<i>aq</i>) + SO<span class="chem-sub">4</span><span class="chem-sup">2&minus;</span>(<i>aq</i>) + 2e &rarr; PbSO<span class="chem-sub">4</span>(<i>s</i>) + 2H<span class="chem-sub">2</span>O(<i>l</i>) (khối lượng tăng thêm 64 g/mol). Vì PbSO<span class="chem-sub">4</span> bám hết vào điện cực nên khối lượng cả hai điện cực đều tăng.</li>
+              <li><strong>B sai:</strong> Tại anode, Pb bị <em>oxi hóa</em> (từ số oxi hóa 0 lên +2).</li>
+              <li><strong>C sai:</strong> Khi xả điện, H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> bị tiêu thụ và sinh ra H<span class="chem-sub">2</span>O nên nồng độ H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> giảm.</li>
+              <li><strong>D sai:</strong> Tại cathode, PbO<span class="chem-sub">2</span> bị <em>khử</em> (từ số oxi hóa +4 xuống +2).</li>
+            </ul>
+          `
+        },
+        {
+          id: 2,
+          text: `Phát biểu nào sau đây về carbohydrate là đúng?`,
+          options: {
+            A: `Ở dạng mạch vòng, nhóm -OH hemiacetal của glucose phản ứng với methanol khi có mặt HCl khan, tạo thành methyl glucoside.`,
+            B: `Carbohydrate là những hợp chất hữu cơ đa chức, thường có công thức chung là C<span class="chem-sub">n</span>(H<span class="chem-sub">2</span>O)<span class="chem-sub">m</span>.`,
+            C: `Một phân tử amylose có cấu tạo như sau:
+                ${SVG_ASSETS.amylose}
+                Số liên kết &alpha;-1,4-glycoside trong phân tử amylose ở trên là 600.`,
+            D: `Amylopectin được cấu tạo từ nhiều đơn vị &beta;-glucose liên kết với nhau qua liên kết &beta;-1,4-glycoside và &beta;-1,6-glycoside hình thành cấu trúc mạch phân nhánh.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A đúng:</strong> Nhóm &minus;OH hemiacetal ở C1 của glucose mạch vòng phản ứng riêng với CH<span class="chem-sub">3</span>OH (xúc tác HCl khan) tạo thành methyl &alpha;-glucoside và methyl &beta;-glucoside.</li>
+              <li><strong>B sai:</strong> Carbohydrate là những hợp chất hữu cơ <em>tạp chức</em> (chứa nhiều nhóm hydroxyl và nhóm carbonyl), không phải đa chức.</li>
+              <li><strong>C sai:</strong> Đoạn mạch trong hình gồm 1 mắt xích đầu trái + 600 mắt xích giữa + 1 mắt xích cuối phải = 602 gốc &alpha;-glucose, nên số liên kết &alpha;-1,4-glycoside là 602 &minus; 1 = 601 liên kết.</li>
+              <li><strong>D sai:</strong> Amylopectin được cấu tạo từ nhiều đơn vị <em>&alpha;-glucose</em> liên kết qua liên kết <em>&alpha;-1,4-glycoside</em> và <em>&alpha;-1,6-glycoside</em>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 3,
+          text: `Phương trình hóa học thủy phân 2-bromo-2-methylpropane trong dung dịch NaOH là<br/>
+          <div class="my-1.5 font-medium text-center">(CH<span class="chem-sub">3</span>)<span class="chem-sub">3</span>CBr + NaOH &rarr; (CH<span class="chem-sub">3</span>)<span class="chem-sub">3</span>COH + NaBr</div>
+          Cơ chế phản ứng trên theo 2 giai đoạn được mô tả như sau:
+          ${SVG_ASSETS.mechanism_sn1}
+          Nhận định nào sau đây đúng?`,
+          options: {
+            A: `Phản ứng thủy phân 2-bromo-2-methylpropane là phản ứng tách hydrogen halide.`,
+            B: `Sản phẩm thu được sau phản ứng là alcohol bậc IV.`,
+            C: `Trong hợp chất (CH<span class="chem-sub">3</span>)<span class="chem-sub">3</span>CBr, do độ âm điện C lớn hơn Br nên liên kết C-Br phân cực về phía Br.`,
+            D: `Trong giai đoạn 2 có sự hình thành liên kết &sigma;.`
+          },
+          answer: "D",
+          explanation: `
+            <p><strong>Đáp án đúng: D</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A sai:</strong> Đây là phản ứng thế nguyên tử halogen (cơ chế S<span class="chem-sub">N</span>1), không phải phản ứng tách.</li>
+              <li><strong>B sai:</strong> Sản phẩm (CH<span class="chem-sub">3</span>)<span class="chem-sub">3</span>COH có nhóm &minus;OH gắn với nguyên tử carbon bậc III nên là alcohol bậc III (không tồn tại alcohol bậc IV).</li>
+              <li><strong>C sai:</strong> Br có độ âm điện lớn hơn C (&chi;<span class="chem-sub">Br</span> = 2,96 &gt; &chi;<span class="chem-sub">C</span> = 2,55) nên liên kết C&minus;Br phân cực về phía Br.</li>
+              <li><strong>D đúng:</strong> Ở giai đoạn 2, cặp electron tự do của ion OH<span class="chem-sup">&minus;</span> tấn công vào orbital trống của carbocation (CH<span class="chem-sub">3</span>)<span class="chem-sub">3</span>C<span class="chem-sup">+</span> tạo thành liên kết đơn C&minus;O mới, tức là một liên kết &sigma;.</li>
+            </ul>
+          `
+        },
+        {
+          id: 4,
+          text: `Thành phần chính của “khí thiên nhiên” là methane. Công thức phân tử của methane là`,
+          options: {
+            A: `CH<span class="chem-sub">4</span>.`,
+            B: `C<span class="chem-sub">2</span>H<span class="chem-sub">4</span>.`,
+            C: `C<span class="chem-sub">2</span>H<span class="chem-sub">6</span>.`,
+            D: `C<span class="chem-sub">3</span>H<span class="chem-sub">8</span>.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <p class="mt-1">Methane là alkane đơn giản nhất, có công thức phân tử là CH<span class="chem-sub">4</span>.</p>
+          `
+        },
+        {
+          id: 5,
+          text: `Cho dãy sắp xếp các kim loại theo chiều giảm dần tính khử: Na, Mg, Al, Fe. Trong các cặp oxi hóa - khử sau, cặp nào có giá trị thế điện cực chuẩn lớn nhất?`,
+          options: {
+            A: `Al<span class="chem-sup">3+</span>/Al.`,
+            B: `Mg<span class="chem-sup">2+</span>/Mg.`,
+            C: `Fe<span class="chem-sup">2+</span>/Fe.`,
+            D: `Na<span class="chem-sup">+</span>/Na.`
+          },
+          answer: "C",
+          explanation: `
+            <p><strong>Đáp án đúng: C</strong></p>
+            <p class="mt-1">Tính khử của kim loại giảm dần theo thứ tự: Na &gt; Mg &gt; Al &gt; Fe, tương ứng với chiều tăng dần của thế điện cực chuẩn E&deg;<span class="chem-sub">M<span class="chem-sup">n+</span>/M</span>:</p>
+            <p class="mt-1">E&deg;(Na<span class="chem-sup">+</span>/Na) = &minus;2,713 V &lt; E&deg;(Mg<span class="chem-sup">2+</span>/Mg) = &minus;2,356 V &lt; E&deg;(Al<span class="chem-sup">3+</span>/Al) = &minus;1,676 V &lt; E&deg;(Fe<span class="chem-sup">2+</span>/Fe) = &minus;0,440 V.</p>
+            <p class="mt-1">Vậy cặp có thế điện cực chuẩn lớn nhất là <strong>Fe<span class="chem-sup">2+</span>/Fe</strong>.</p>
+          `
+        },
+        {
+          id: 6,
+          text: `Nhiều vụ ngộ độc rượu do sử dụng rượu được pha chế từ cồn công nghiệp có lẫn methanol. Công thức phân tử của methanol là`,
+          options: {
+            A: `CH<span class="chem-sub">3</span>OH.`,
+            B: `C<span class="chem-sub">2</span>H<span class="chem-sub">4</span>(OH)<span class="chem-sub">2</span>.`,
+            C: `C<span class="chem-sub">2</span>H<span class="chem-sub">5</span>OH.`,
+            D: `C<span class="chem-sub">3</span>H<span class="chem-sub">7</span>OH.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <p class="mt-1">Methanol (methyl alcohol) có công thức là CH<span class="chem-sub">3</span>OH (hoặc CH<span class="chem-sub">4</span>O).</p>
+          `
+        },
+        {
+          id: 7,
+          text: `Khi cho mẩu giấy quỳ tím tẩm ướt vào bình đựng khí NH<span class="chem-sub">3</span>, mẩu giấy quỳ tím chuyển sang màu`,
+          options: {
+            A: `xanh.`,
+            B: `vàng.`,
+            C: `đỏ.`,
+            D: `nâu.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <p class="mt-1">Khí NH<span class="chem-sub">3</span> tan vào nước trên giấy quỳ ẩm tạo môi trường base yếu (NH<span class="chem-sub">3</span> + H<span class="chem-sub">2</span>O &#8652; NH<span class="chem-sub">4</span><span class="chem-sup">+</span> + OH<span class="chem-sup">&minus;</span>), làm giấy quỳ tím chuyển sang màu <strong>xanh</strong>.</p>
+          `
+        },
+        {
+          id: 8,
+          text: `Chlorine (Cl) là chất oxi hoá mạnh, được sử dụng làm chất tẩy trắng và khử trùng nước. Ở trạng thái cơ bản, cấu hình electron của nguyên tử Cl (số hiệu nguyên tử bằng 17) là`,
+          options: {
+            A: `1s<span class="chem-sup">2</span>2s<span class="chem-sup">2</span>2p<span class="chem-sup">6</span>3s<span class="chem-sup">2</span>3p<span class="chem-sup">4</span>.`,
+            B: `1s<span class="chem-sup">2</span>2s<span class="chem-sup">2</span>2p<span class="chem-sup">6</span>3s<span class="chem-sup">2</span>3s<span class="chem-sup">2</span>.`,
+            C: `1s<span class="chem-sup">2</span>2s<span class="chem-sup">2</span>2p<span class="chem-sup">6</span>3s<span class="chem-sup">1</span>3p<span class="chem-sup">6</span>.`,
+            D: `1s<span class="chem-sup">2</span>2s<span class="chem-sup">2</span>2p<span class="chem-sup">6</span>3s<span class="chem-sup">2</span>3p<span class="chem-sup">5</span>.`
+          },
+          answer: "D",
+          explanation: `
+            <p><strong>Đáp án đúng: D</strong></p>
+            <p class="mt-1">Nguyên tử Cl có Z = 17 nên có 17 electron. Cấu hình electron ở trạng thái cơ bản là 1s<span class="chem-sup">2</span>2s<span class="chem-sup">2</span>2p<span class="chem-sup">6</span>3s<span class="chem-sup">2</span>3p<span class="chem-sup">5</span>.</p>
+          `
+        },
+        {
+          id: 9,
+          text: `Salbutamol là chất cấm thường bị lạm dụng trong chăn nuôi heo để tăng tỉ lệ nạc. Tồn dư của nó trong thực phẩm có thể gây ảnh hưởng đến sức khoẻ của con người. Cho công thức cấu tạo của Salbutamol:
+          ${SVG_ASSETS.salbutamol}
+          Phát biểu nào sau đây không đúng?`,
+          options: {
+            A: `Salbutamol tác dụng được với dung dịch HCl và với dung dịch NaOH.`,
+            B: `Công thức phân tử của Salbutamol là C<span class="chem-sub">13</span>H<span class="chem-sub">21</span>O<span class="chem-sub">3</span>N.`,
+            C: `Salbutamol có chứa nhóm chức amine bậc 2.`,
+            D: `Salbutamol có chứa 1 nhóm chức amine và 3 nhóm chức alcohol.`
+          },
+          answer: "D",
+          explanation: `
+            <p><strong>Đáp án đúng: D</strong> (Phát biểu không đúng)</p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A đúng:</strong> Nhóm &minus;NH&minus; (amine) phản ứng được với dung dịch HCl; nhóm &minus;OH gắn trực tiếp vòng benzen (phenol) phản ứng được với dung dịch NaOH.</li>
+              <li><strong>B đúng:</strong> Đếm số nguyên tử trên khung phân tử: 6 C (vòng) + 7 C (nhánh) = 13 C; 21 H; 3 O; 1 N &rarr; C<span class="chem-sub">13</span>H<span class="chem-sub">21</span>O<span class="chem-sub">3</span>N.</li>
+              <li><strong>C đúng:</strong> Nhóm &minus;NH&minus; liên kết với 2 gốc hydrocarbon nên là amine bậc 2.</li>
+              <li><strong>D không đúng:</strong> Trong phân tử chỉ có <strong>2 nhóm chức alcohol</strong> (gắn vào carbon no) và <strong>1 nhóm chức phenol</strong> (gắn trực tiếp vào vòng benzen), không phải 3 nhóm chức alcohol.</li>
+            </ul>
+          `
+        },
+        {
+          id: 10,
+          text: `“...(1)... là các chất được tổng hợp hóa học, có tác dụng giặt rửa như xà phòng nhưng không phải là muối sodium hoặc potassium của các acid béo”. Nội dung phù hợp trong chỗ trống (1) là`,
+          options: {
+            A: `chất giặt rửa tổng hợp.`,
+            B: `ester.`,
+            C: `xà phòng.`,
+            D: `chất béo.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <p class="mt-1">Theo định nghĩa SGK Hóa học 12: <strong>Chất giặt rửa tổng hợp</strong> là các chất được tổng hợp hóa học, có tác dụng giặt rửa như xà phòng nhưng không phải là muối sodium hoặc potassium của các acid béo (thường là muối sodium alkylsulfate hoặc alkylbenzenesulfonate).</p>
+          `
+        },
+        {
+          id: 11,
+          text: `Trong phân tử chất nào sau đây có 2 nhóm amino (-NH<span class="chem-sub">2</span>) và 1 nhóm carboxyl (-COOH)?`,
+          options: {
+            A: `Lysine.`,
+            B: `Glycine.`,
+            C: `Glutamic acid.`,
+            D: `Alanine.`
+          },
+          answer: "A",
+          explanation: `
+            <p><strong>Đáp án đúng: A</strong></p>
+            <p class="mt-1">Công thức cấu tạo của Lysine là H<span class="chem-sub">2</span>N&minus;[CH<span class="chem-sub">2</span>]<span class="chem-sub">4</span>&minus;CH(NH<span class="chem-sub">2</span>)&minus;COOH, gồm 2 nhóm &minus;NH<span class="chem-sub">2</span> và 1 nhóm &minus;COOH.</p>
+          `
+        },
+        {
+          id: 12,
+          text: `Cho cân bằng: 2SO<span class="chem-sub">2</span>(<i>g</i>) + O<span class="chem-sub">2</span>(<i>g</i>) &#8652; 2SO<span class="chem-sub">3</span>(<i>g</i>), &Delta;<span class="chem-sub">r</span>H<span class="chem-sup">o</span><span class="chem-sub">298</span> &lt; 0.<br/>
+          Cân bằng hoá học của phản ứng trên sẽ chuyển dịch sang phải khi`,
+          options: {
+            A: `giảm áp suất, giảm nhiệt độ.`,
+            B: `tăng nhiệt độ và giảm áp suất.`,
+            C: `tăng nhiệt độ, tăng áp suất.`,
+            D: `giảm nhiệt độ và tăng áp suất.`
+          },
+          answer: "D",
+          explanation: `
+            <p><strong>Đáp án đúng: D</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Phản ứng thuận có &Delta;<span class="chem-sub">r</span>H&deg;<span class="chem-sub">298</span> &lt; 0 (tỏa nhiệt) &rarr; Khi <strong>giảm nhiệt độ</strong>, cân bằng chuyển dịch theo chiều tỏa nhiệt (chiều thuận - sang phải).</li>
+              <li>Chiều thuận làm giảm số mol khí (từ 3 mol khí còn 2 mol khí) &rarr; Khi <strong>tăng áp suất</strong>, cân bằng chuyển dịch theo chiều làm giảm số mol khí (chiều thuận - sang phải).</li>
+            </ul>
+          `
+        },
+        {
+          id: 13,
+          text: `Cho phương trình nhiệt hoá học: H<span class="chem-sub">2</span>(<i>g</i>) + <span class="inline-flex flex-col text-center leading-none align-middle text-xs mx-0.5"><span class="border-b border-slate-700 pb-0.5">1</span><span>2</span></span>O<span class="chem-sub">2</span>(<i>g</i>) &rarr; H<span class="chem-sub">2</span>O(<i>l</i>) &nbsp; &Delta;<span class="chem-sub">r</span>H<span class="chem-sup">0</span><span class="chem-sub">298</span> = &minus;285,84 kJ<br/>
+          Ở điều kiện chuẩn, khi cho H<span class="chem-sub">2</span>(<i>g</i>) phản ứng vừa đủ với 4,958 L O<span class="chem-sub">2</span>(<i>g</i>) thì phản ứng`,
+          options: {
+            A: `tỏa ra nhiệt lượng 285,84 kJ.`,
+            B: `tỏa ra nhiệt lượng 114,336 kJ.`,
+            C: `thu vào nhiệt lượng 228,672 kJ.`,
+            D: `thu vào nhiệt lượng 114,336 kJ.`
+          },
+          answer: "B",
+          explanation: `
+            <p><strong>Đáp án đúng: B</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Ở điều kiện chuẩn (25 &deg;C, 1 bar), thể tích mol khí V<span class="chem-sub">m</span> = 24,79 L/mol.</li>
+              <li>Số mol O<span class="chem-sub">2</span> phản ứng: n<span class="chem-sub">O<span class="chem-sub">2</span></span> = 4,958 / 24,79 = 0,2 mol.</li>
+              <li>Theo phương trình nhiệt hóa học, 0,5 mol O<span class="chem-sub">2</span> phản ứng tỏa ra 285,84 kJ (&Delta;<span class="chem-sub">r</span>H&deg; &lt; 0).</li>
+              <li>Vậy 0,2 mol O<span class="chem-sub">2</span> phản ứng sẽ <strong>tỏa ra</strong> nhiệt lượng: Q = (0,2 / 0,5) &times; 285,84 = <strong>114,336 kJ</strong>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 14,
+          text: `Methyl salicylate (C<span class="chem-sub">8</span>H<span class="chem-sub">8</span>O<span class="chem-sub">3</span>) dùng làm chất giảm đau được điều chế từ salicylic acid (hay 2-hydroxybenzoic acid) theo phản ứng sau:
+          ${SVG_ASSETS.methyl_salicylate}
+          Phát biểu nào sau đây đúng?`,
+          options: {
+            A: `Công thức phân tử của salicylic acid là C<span class="chem-sub">8</span>H<span class="chem-sub">6</span>O<span class="chem-sub">3</span>.`,
+            B: `Methyl salicylate thuộc loại hợp chất hữu cơ đa chức.`,
+            C: `1 mol methyl salicylate phản ứng tối đa với 2 mol NaOH trong dung dịch.`,
+            D: `Methyl salicylate không thủy phân trong môi trường kiềm.`
+          },
+          answer: "C",
+          explanation: `
+            <p><strong>Đáp án đúng: C</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A sai:</strong> Salicylic acid có công thức là HOC<span class="chem-sub">6</span>H<span class="chem-sub">4</span>COOH, công thức phân tử là C<span class="chem-sub">7</span>H<span class="chem-sub">6</span>O<span class="chem-sub">3</span>.</li>
+              <li><strong>B sai:</strong> Methyl salicylate chứa đồng thời 1 nhóm &minus;OH phenol và 1 nhóm &minus;COOCH<span class="chem-sub">3</span> (ester) nên là hợp chất hữu cơ <em>tạp chức</em>.</li>
+              <li><strong>C đúng:</strong> 1 mol HOC<span class="chem-sub">6</span>H<span class="chem-sub">4</span>COOCH<span class="chem-sub">3</span> có 1 nhóm &minus;OH phenol (phản ứng tỉ lệ 1:1 với NaOH) và 1 nhóm chức ester của alcohol (phản ứng tỉ lệ 1:1 với NaOH) &rarr; tổng cộng phản ứng tối đa với <strong>2 mol NaOH</strong>.</li>
+              <li><strong>D sai:</strong> Methyl salicylate có nhóm chức ester nên bị thủy phân trong môi trường kiềm khi đun nóng.</li>
+            </ul>
+          `
+        },
+        {
+          id: 15,
+          groupIntro: `
+            <div class="bg-slate-50 border border-slate-200 rounded-xl p-4 mb-3 text-sm leading-relaxed">
+              <p class="font-semibold text-slate-800 mb-1.5">Sử dụng thông tin cho dưới đây để trả lời Câu 15 &ndash; 18:</p>
+              <p>Kẽm (zinc) là kim loại có nhiều ứng dụng trong công nghiệp như mạ kẽm chống ăn mòn, sản xuất hợp kim,... đồng thời kẽm cũng là một vi chất thiết yếu cho sự sống. Lượng kẽm này được tách chủ yếu từ quặng zinc blende (ZnS) theo các bước sau:</p>
+              <ul class="list-disc pl-5 space-y-1 my-1.5">
+                <li><strong>Bước 1. Làm giàu quặng:</strong> Quặng được nghiền nhỏ và cho vào nước có thổi không khí. Các hạt đất, đá lắng xuống đáy, zinc sulfide nổi lên cùng với bọt. Lớp bọt này được tách ra và sấy khô.</li>
+                <li><strong>Bước 2. Đốt quặng:</strong> Nung nóng zinc sulfide trong lò thu được zinc oxide.<br/>
+                <span class="font-medium ml-4">2ZnS + 3O<span class="chem-sub">2</span> &rarr; 2ZnO + 2SO<span class="chem-sub">2</span></span></li>
+                <li><strong>Bước 3. Khử zinc oxide:</strong> ZnO được trộn với than cốc và nung ở nhiệt độ 1400 &deg;C.<br/>
+                <span class="font-medium ml-4">ZnO + C <span class="inline-flex flex-col text-center leading-none align-middle text-xs mx-1"><span>t&deg;</span><span class="border-t border-slate-800 pt-0.5">&rarr;</span></span> Zn + CO</span></li>
+              </ul>
+              <p class="mt-1">Sơ đồ lò nung được thể hiện trong hình bên.</p>
+              ${SVG_ASSETS.zinc_furnace}
+              <ul class="list-disc pl-5 space-y-1 mt-1.5">
+                <li><strong>Bước 4. Thu hồi:</strong> Kim loại kẽm tạo thành được làm nguội, khí CO sinh ra được đốt cháy, nhiệt lượng toả ra giúp giảm chi phí vận hành lò nung.</li>
+              </ul>
+              <p class="mt-1.5">Biết rằng: kẽm có khối lượng riêng bằng 7,13 g/cm<span class="chem-sup">3</span>, nóng chảy ở 419,5 &deg;C, sôi ở 906 &deg;C.</p>
+            </div>
+          `,
+          text: `Phát biểu nào dưới đây đúng?`,
+          options: {
+            A: `Khí SO<span class="chem-sub">2</span> từ nhà máy nếu không qua xử lí sẽ gây ô nhiễm môi trường nước.`,
+            B: `Kẽm được tách ra theo phương pháp này có độ tinh khiết thấp hơn phương pháp điện phân dung dịch.`,
+            C: `Quá trình thổi không khí vào hỗn hợp bột quặng và nước (bước 1) xảy ra biến đổi hoá học.`,
+            D: `Cửa số (2) trong sơ đồ lò nung thu được hỗn hợp khí CO và CO<span class="chem-sub">2</span>.`
+          },
+          answer: "B",
+          explanation: `
+            <p><strong>Đáp án đúng: B</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>A sai:</strong> Khí SO<span class="chem-sub">2</span> thoát ra khí quyển gây ô nhiễm không khí và mưa acid.</li>
+              <li><strong>B đúng:</strong> Phương pháp nhiệt luyện thu được kẽm thô chứa nhiều tạp chất hơn so với phương pháp điện phân dung dịch ZnSO<span class="chem-sub">4</span> (cho kẽm có độ tinh khiết rất cao).</li>
+              <li><strong>C sai:</strong> Bước 1 là phương pháp tuyển nổi (dựa vào tính thấm ướt khác nhau giữa ZnS và đất đá), chỉ là biến đổi vật lí.</li>
+              <li><strong>D sai:</strong> Cửa sổ (2) ở đáy lò dùng để tháo xỉ lỏng; hỗn hợp hơi kẽm và khí CO thoát ra ở Cửa sổ (1) phía trên.</li>
+            </ul>
+          `
+        },
+        {
+          id: 16,
+          text: `Đồng thau là hợp kim chứa khoảng 70% đồng và 30% kẽm. Hợp kim này tan hoàn toàn trong dung dịch nào dưới đây?`,
+          options: {
+            A: `Dung dịch NaCl.`,
+            B: `Dung dịch CuCl<span class="chem-sub">2</span>.`,
+            C: `Dung dịch HNO<span class="chem-sub">3</span>.`,
+            D: `Dung dịch HCl.`
+          },
+          answer: "C",
+          explanation: `
+            <p><strong>Đáp án đúng: C</strong></p>
+            <p class="mt-1">Trong các dung dịch trên, chỉ có <strong>dung dịch HNO<span class="chem-sub">3</span></strong> (acid có tính oxi hóa mạnh) hòa tan được cả Cu và Zn nên hòa tan hoàn toàn đồng thau. Các dung dịch NaCl, CuCl<span class="chem-sub">2</span>, HCl đều không hòa tan được Cu.</p>
+          `
+        },
+        {
+          id: 17,
+          text: `Cho các nhận định sau về sản xuất và ứng dụng của kẽm:<br/>
+          (1) Trong mạ kẽm chống ăn mòn thép, kẽm là lớp bảo vệ bề mặt, đồng thời bảo vệ điện hoá cho thép.<br/>
+          (2) Cả hai phản ứng xảy ra tại bước 2 và bước 3 trong sơ đồ đều là phản ứng oxi hoá - khử.<br/>
+          (3) Khí thải từ bước 2 và bước 3 đều là nguyên nhân trực tiếp gây mưa acid.<br/>
+          (4) Kẽm được thu hồi ở bước 4 ở dạng lỏng và dưới đáy lò nung (cửa số 1) do kẽm là kim loại nặng.<br/>
+          (5) Nhiệt độ của lò nung được cung cấp bởi đốt cháy carbon và đốt cháy khí CO.<br/>
+          Số phát biểu đúng là`,
+          options: {
+            A: `5.`,
+            B: `2.`,
+            C: `3.`,
+            D: `4.`
+          },
+          answer: "C",
+          explanation: `
+            <p><strong>Đáp án đúng: C</strong> (Các phát biểu đúng là (1), (2), (5))</p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li><strong>(1) Đúng:</strong> Kẽm phủ kín bề mặt thép ngăn tiếp xúc môi trường; khi lớp mạ bị trầy xước, Zn có tính khử mạnh hơn Fe nên đóng vai trò anode hi sinh (bảo vệ điện hóa).</li>
+              <li><strong>(2) Đúng:</strong> Bước 2 (2ZnS + 3O<span class="chem-sub">2</span> &rarr; 2ZnO + 2SO<span class="chem-sub">2</span>) và Bước 3 (ZnO + C &rarr; Zn + CO) đều có sự thay đổi số oxi hóa của các nguyên tố.</li>
+              <li><strong>(3) Sai:</strong> Khí SO<span class="chem-sub">2</span> (bước 2) gây mưa acid, còn khí CO (bước 3) là oxide trung tính, không gây mưa acid.</li>
+              <li><strong>(4) Sai:</strong> Nhiệt độ lò nung là 1400 &deg;C, cao hơn nhiệt độ sôi của kẽm (906 &deg;C) nên Zn sinh ra ở dạng <em>hơi</em> thoát ra cùng khí CO ở phía trên lò (cửa sổ 1), sau đó mới được làm nguội để ngưng tụ thành kẽm lỏng.</li>
+              <li><strong>(5) Đúng:</strong> Carbon cháy cung cấp nhiệt và tạo CO, đồng thời khí CO sinh ra được đốt cháy tận dụng nhiệt lượng để duy trì nhiệt độ lò nung.</li>
+            </ul>
+          `
+        },
+        {
+          id: 18,
+          text: `Phương pháp tách kim loại nào đã được sử dụng trong bước 3 của sơ đồ trên?`,
+          options: {
+            A: `Điện phân.`,
+            B: `Kết tinh.`,
+            C: `Nhiệt luyện.`,
+            D: `Thủy luyện.`
+          },
+          answer: "C",
+          explanation: `
+            <p><strong>Đáp án đúng: C</strong></p>
+            <p class="mt-1">Dùng chất khử (carbon/than cốc) khử oxide kim loại (ZnO) ở nhiệt độ cao (1400 &deg;C) là phương pháp <strong>nhiệt luyện</strong>.</p>
+          `
+        }
+      ],
+
+      part2: [
+        {
+          id: 19,
+          text: `Học sinh A được giao nhiệm vụ tìm hiểu sự ăn mòn kim loại và bảo vệ kim loại. Bạn A đã thực hiện thí nghiệm sau:<br/>
+          &bull; Bước 1: Cho dung dịch NaCl 5% vào ống thuỷ tinh chữ U như hình bên.
+          ${SVG_ASSETS.u_tube}
+          &bull; Bước 2: Nhúng một thanh đồng và một thanh kẽm đã làm sạch vào hai đầu ống chữ U.<br/>
+          &bull; Bước 3: Nối hai thanh kim loại bằng dây dẫn.`,
+          statements: [
+            { key: "a", text: `Sau bước 3, kẽm bị oxi hoá và đóng vai trò là anode.`, answer: true },
+            { key: "b", text: `Sau bước 3, Cu<span class="chem-sup">2+</span> bị khử thành Cu bám vào thanh đồng, làm khối lượng thanh đồng tăng dần.`, answer: false },
+            { key: "c", text: `Dung dịch quanh thanh đồng làm phenolphthalein chuyển màu hồng vì dòng điện sinh ra từ các pin điện sẽ điện phân dung dịch NaCl quanh thanh đồng.`, answer: false },
+            { key: "d", text: `Sau bước 2 cả hai thanh kim loại đều bị ăn mòn hoá học.`, answer: false }
+          ],
+          explanation: `
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>a) Đúng:</strong> Sau bước 3 hình thành pin điện hóa Zn&ndash;Cu trong dung dịch điện li NaCl. Zn có tính khử mạnh hơn Cu nên bị oxi hóa (Zn &rarr; Zn<span class="chem-sup">2+</span> + 2e) và đóng vai trò cực âm (anode).</li>
+              <li><strong>b) Sai:</strong> Trong dung dịch chỉ có NaCl và O<span class="chem-sub">2</span> hòa tan, không có ion Cu<span class="chem-sup">2+</span>. Tại cực dương (thanh đồng) xảy ra quá trình khử O<span class="chem-sub">2</span> hòa tan: O<span class="chem-sub">2</span> + 2H<span class="chem-sub">2</span>O + 4e &rarr; 4OH<span class="chem-sup">&minus;</span>, nên khối lượng thanh đồng không tăng.</li>
+              <li><strong>c) Sai:</strong> Dung dịch quanh thanh đồng làm phenolphthalein chuyển màu hồng là do quá trình khử O<span class="chem-sub">2</span> hòa tan tạo ra ion OH<span class="chem-sup">&minus;</span> ngay tại cathode của pin điện hóa, không phải do quá trình điện phân dung dịch NaCl.</li>
+              <li><strong>d) Sai:</strong> Ở bước 2, hai thanh kim loại chưa nối dây dẫn nên chưa xảy ra ăn mòn điện hóa; thanh đồng trơ về mặt hóa học trong dung dịch NaCl trung tính có oxi hòa tan nên không bị ăn mòn hóa học.</li>
+            </ul>
+          `
+        },
+        {
+          id: 20,
+          text: `Một nhóm học sinh nghiên cứu quá trình tinh chế đồng từ một mẫu đồng thô (chứa đồng có hàm lượng x%) bằng phương pháp điện phân và đưa ra giả thuyết "khối lượng mẫu đồng thô giảm bằng khối lượng cathode tăng". Để kiểm chứng giả thuyết, nhóm học sinh thực hiện thí nghiệm sau:<br/>
+          - Nối mẫu đồng thô với một điện cực và miếng đồng tinh khiết với điện cực còn lại của nguồn điện một chiều, rồi nhúng vào bình điện phân chứa một lượng dư dung dịch copper(II) sulfate và sulfuric acid.<br/>
+          Tiến hành điện phân với cường độ dòng điện 24A. Sau thời gian h giờ, các điện cực được lấy ra, làm khô và đem cân.<br/>
+          - Khối lượng các điện cực trước và sau điện phân được ghi lại trong bảng sau:
+          <div class="my-2.5 overflow-x-auto">
+            <table class="w-full max-w-lg mx-auto border-collapse border border-slate-300 text-xs sm:text-sm text-center bg-white">
+              <thead>
+                <tr class="bg-slate-100 font-bold text-slate-800">
+                  <th class="border border-slate-300 px-3 py-2">Thời điểm</th>
+                  <th class="border border-slate-300 px-3 py-2">Khối lượng mẫu đồng thô (g)</th>
+                  <th class="border border-slate-300 px-3 py-2">Khối lượng miếng đồng tinh khiết (g)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <td class="border border-slate-300 px-3 py-1.5 font-medium">Trước điện phân</td>
+                  <td class="border border-slate-300 px-3 py-1.5">103</td>
+                  <td class="border border-slate-300 px-3 py-1.5">100</td>
+                </tr>
+                <tr>
+                  <td class="border border-slate-300 px-3 py-1.5 font-medium">Sau h giờ</td>
+                  <td class="border border-slate-300 px-3 py-1.5">9,56</td>
+                  <td class="border border-slate-300 px-3 py-1.5">182,5</td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+          Giả sử hiệu suất quá trình điện phân là 100% và phần tạp chất trong mẫu đồng không tham gia vào quá trình điện phân. Biết q = n<span class="chem-sub">e</span>.F = I.t, trong đó q là điện lượng (C), n<span class="chem-sub">e</span> là số mol electron đi qua dây dẫn, I là cường độ dòng điện (A), t là thời gian điện phân (giây), F = 96500 C/mol)`,
+          statements: [
+            { key: "a", text: `Giá trị của x &ge; 80,1. (không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười)`, answer: true },
+            { key: "b", text: `Trong thí nghiệm, mẫu đồng thô được nối với cực âm, miếng đồng tinh khiết được nối với cực dương của nguồn điện.`, answer: false },
+            { key: "c", text: `Giả thuyết của nhóm học sinh sai.`, answer: true },
+            { key: "d", text: `Giá trị của h là 3,3. (không làm tròn kết quả các phép tính trung gian, chỉ làm tròn kết quả cuối cùng đến hàng phần mười)`, answer: false }
+          ],
+          explanation: `
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>a) Đúng:</strong> Khối lượng Cu bám vào cathode tăng thêm: &Delta;m<span class="chem-sub">cathode</span> = 182,5 &minus; 100 = 82,5 g. Vì phần tạp chất không tham gia điện phân nên toàn bộ lượng Cu bám ở cathode đúng bằng lượng Cu đã tan ra từ mẫu đồng thô (82,5 g).<br/>
+              Hàm lượng Cu trong mẫu đồng thô ban đầu: x% &ge; (82,5 / 103) &times; 100% = 80,097% &approx; <strong>80,1%</strong> (dấu "=" xảy ra nếu Cu trong đồng thô đã tan hết, dấu "&gt;" nếu Cu vẫn còn dư trong 9,56 g rắn còn lại).</li>
+              <li><strong>b) Sai:</strong> Để tinh chế đồng, mẫu đồng thô phải được nối với <strong>cực dương (anode)</strong> để Cu bị oxi hóa tan vào dung dịch, còn miếng đồng tinh khiết nối với <strong>cực âm (cathode)</strong> để Cu<span class="chem-sup">2+</span> khử bám lên.</li>
+              <li><strong>c) Đúng:</strong> Khối lượng mẫu đồng thô giảm = 103 &minus; 9,56 = 93,44 g &ne; khối lượng cathode tăng = 82,5 g (do tạp chất rơi xuống đáy bình tạo thành bùn anode), nên giả thuyết của nhóm học sinh sai.</li>
+              <li><strong>d) Sai:</strong> n<span class="chem-sub">Cu</span> = 82,5 / 64 = 1,2890625 mol &rarr; n<span class="chem-sub">e</span> = 2n<span class="chem-sub">Cu</span> = 2,578125 mol.<br/>
+              Thời gian điện phân: t = (n<span class="chem-sub">e</span> &times; F) / I = (2,578125 &times; 96500) / 24 = 10366,21 giây &rarr; h = 10366,21 / 3600 = 2,8795 giờ &approx; <strong>2,9 giờ</strong> (không phải 3,3).</li>
+            </ul>
+          `
+        },
+        {
+          id: 21,
+          text: `Aspirin (hay acetylsalicylic acid), là một dẫn xuất của salicylic acid được sử dụng để hạ sốt và giảm đau. Cho quy trình tổng hợp Aspirin trong phòng thí nghiệm như sau:<br/>
+          &bull; Bước 1: Cho 69 gam salicylic acid khan và 70,0 mL acetic anhydride (d = 1,08 g/mL) vào bình cầu 250 mL; thêm 3,0 mL sulfuric acid 98% vào và lắc kĩ. Sau đó, khuấy hỗn hợp phản ứng ở 50 &ndash; 60 &deg;C trong khoảng 45 phút cho đến khi tan hết phần chất rắn.<br/>
+          &bull; Bước 2: Dùng nước đá để làm lạnh hỗn hợp phản ứng đến nhiệt độ nhỏ hơn 10 &deg;C. Thêm từ từ 750 mL nước cất và khuấy kỹ, aspirin sẽ kết tủa. Lọc lấy sản phẩm bằng phễu lọc Buchner.<br/>
+          &bull; Bước 3: Hòa tan aspirin thô trong 150 mL ethanol 90&deg; (cần đun nóng để tan hoàn toàn), sau đó đổ dung dịch này từ từ vào 375 mL nước nóng khoảng 50 &deg;C. Nếu aspirin kết tủa lại thì cần đun nóng cho tan hết. Để nguội dung dịch thu được đến nhiệt độ phòng. Aspirin sẽ kết tinh dưới dạng tinh thể. Lọc và hút kiệt rồi sấy khô ở 50 &deg;C.<br/>
+          &bull; Bước 4: Cân sản phẩm thu được 50,4 gam aspirin.<br/>
+          Phương trình phản ứng: HOC<span class="chem-sub">6</span>H<span class="chem-sub">4</span>COOH + (CH<span class="chem-sub">3</span>CO)<span class="chem-sub">2</span>O &rarr; CH<span class="chem-sub">3</span>COOC<span class="chem-sub">6</span>H<span class="chem-sub">4</span>COOH + CH<span class="chem-sub">3</span>COOH`,
+          statements: [
+            { key: "a", text: `Hiệu suất của phản ứng tổng hợp aspirin ở thí nghiệm trên là 56%.`, answer: true },
+            { key: "b", text: `Ở bước 2, chất rắn thu được chưa tinh khiết; bước 3 có vai trò loại bỏ acetic acid.`, answer: true },
+            { key: "c", text: `Có thể thay H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> 98% bằng dung dịch H<span class="chem-sub">3</span>PO<span class="chem-sub">4</span> 98%.`, answer: true },
+            { key: "d", text: `Phương pháp tinh chế được sử dụng ở thí nghiệm trên là phương pháp kết tinh lại.`, answer: true }
+          ],
+          explanation: `
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>a) Đúng:</strong> n<span class="chem-sub">salicylic acid</span> = 69 / 138 = 0,5 mol; n<span class="chem-sub">(CH<span class="chem-sub">3</span>CO)<span class="chem-sub">2</span>O</span> = (70 &times; 1,08) / 102 = 75,6 / 102 &approx; 0,741 mol &gt; 0,5 mol.<br/>
+              Hiệu suất tính theo salicylic acid: m<span class="chem-sub">aspirin lí thuyết</span> = 0,5 &times; 180 = 90 g &rarr; H = (50,4 / 90) &times; 100% = <strong>56%</strong>.</li>
+              <li><strong>b) Đúng:</strong> Sau bước 2, aspirin kết tủa thô còn lẫn tạp chất (salicylic acid dư, acetic acid, H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span>...); bước 3 hòa tan và kết tinh lại giúp loại bỏ tạp chất tan trong dung môi như acetic acid.</li>
+              <li><strong>c) Đúng:</strong> H<span class="chem-sub">3</span>PO<span class="chem-sub">4</span> đặc 98% cũng là acid cung cấp H<span class="chem-sup">+</span> làm xúc tác cho phản ứng ester hóa/acetyl hóa mà không gây oxi hóa phụ.</li>
+              <li><strong>d) Đúng:</strong> Hòa tan chất rắn thô trong dung môi nóng (ethanol 90&deg;/nước nóng) rồi để nguội cho chất tinh khiết tách ra dưới dạng tinh thể chính là <strong>phương pháp kết tinh lại</strong>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 22,
+          text: `Nhựa là một loại vật liệu có nhiều ứng dụng trong đời sống. Dưới đáy chai hoặc các vật dụng bằng nhựa thường có kí hiệu các con số (như hình bên). Số 2 là kí hiệu của nhựa làm từ polymer X, loại này mềm, nóng chảy trên 110 &deg;C, có tính khá trơ với môi trường acid, kiềm, dầu mỡ, được dùng phổ biến làm màng mỏng, bình chứa. Số 3 là kí hiệu của nhựa làm từ polymer Y, loại nhựa này được sử dụng để sản xuất đồ nhựa như ống dẫn nước, vải che mưa. Ở nhiệt độ cao, nhựa làm từ polymer Y bị phân hủy, có mùi hôi và gây ngộ độc.
+          ${SVG_ASSETS.plastic_codes}`,
+          statements: [
+            { key: "a", text: `Nhựa làm từ polymer X được đánh giá an toàn cho sức khỏe, có thể sản xuất đồ dùng đựng thực phẩm (ở điều kiện thường).`, answer: true },
+            { key: "b", text: `Nhựa làm từ polymer Y được sử dụng để sản xuất đồ dùng bọc thực phẩm hoặc sử dụng trong lò vi sóng.`, answer: false },
+            { key: "c", text: `Polymer Y được điều chế bằng phản ứng trùng ngưng vinyl chloride.`, answer: false },
+            { key: "d", text: `Polymer X được điều chế bằng phản ứng trùng hợp ethylene.`, answer: true }
+          ],
+          explanation: `
+            <ul class="list-disc pl-5 space-y-1">
+              <li><strong>a) Đúng:</strong> Polymer X là HDPE (High-Density Polyethylene), được đánh giá an toàn, dùng làm bình đựng sữa, chai nước, hộp đựng thực phẩm ở điều kiện thường.</li>
+              <li><strong>b) Sai:</strong> Polymer Y là PVC (Poly(vinyl chloride)), ở nhiệt độ cao dễ bị phân hủy giải phóng khí độc HCl/dioxin, không được dùng đựng thực phẩm nóng hay dùng trong lò vi sóng.</li>
+              <li><strong>c) Sai:</strong> PVC được điều chế bằng phản ứng <em>trùng hợp</em> vinyl chloride (CH<span class="chem-sub">2</span>=CHCl), không phải trùng ngưng.</li>
+              <li><strong>d) Đúng:</strong> HDPE (polyethylene tỉ trọng cao) được điều chế bằng phản ứng trùng hợp ethylene (CH<span class="chem-sub">2</span>=CH<span class="chem-sub">2</span>).</li>
+            </ul>
+          `
+        }
+      ],
+
+      part3: [
+        {
+          id: 23,
+          text: `Thuỷ phân hoàn toàn một tripeptide X thu được hai amino acid là Gly, Ala. Mặt khác, thuỷ phân không hoàn toàn X thu được dipeptide Ala-Gly. Có tối đa bao nhiêu công thức cấu tạo của tripeptide X?`,
+          answer: "4",
+          acceptedAnswers: ["4"],
+          explanation: `
+            <p><strong>Đáp án: 4</strong></p>
+            <p class="mt-1">Tripeptide X được tạo bởi 3 gốc amino acid (gồm cả Gly và Ala) và chứa trình tự dipeptide <strong>Ala-Gly</strong> trong mạch:</p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Nếu cụm <strong>Ala-Gly</strong> đứng ở đầu N: có 2 công thức là <strong>Ala-Gly-Gly</strong> và <strong>Ala-Gly-Ala</strong>.</li>
+              <li>Nếu cụm <strong>Ala-Gly</strong> đứng ở đầu C: có 2 công thức là <strong>Gly-Ala-Gly</strong> và <strong>Ala-Ala-Gly</strong>.</li>
+            </ul>
+            <p class="mt-1">Tổng cộng có tối đa <strong>4</strong> công thức cấu tạo thỏa mãn.</p>
+          `
+        },
+        {
+          id: 24,
+          text: `Cho phương trình hóa học của các phản ứng được đánh số thứ tự từ 1 tới 4 dưới đây:<br/>
+          (1) CH<span class="chem-sub">3</span>CHO + 2[Ag(NH<span class="chem-sub">3</span>)<span class="chem-sub">2</span>]OH &rarr; CH<span class="chem-sub">3</span>COONH<span class="chem-sub">4</span> + 2Ag + 3NH<span class="chem-sub">3</span> + H<span class="chem-sub">2</span>O<br/>
+          (2) CH<span class="chem-sub">3</span>CHO + 3I<span class="chem-sub">2</span> + 4NaOH &rarr; CHI<span class="chem-sub">3</span> + HCOONa + 3NaI + 3H<span class="chem-sub">2</span>O<br/>
+          (3) CH<span class="chem-sub">3</span>COOH + NaOH &rarr; CH<span class="chem-sub">3</span>COONa + H<span class="chem-sub">2</span>O<br/>
+          (4) CH<span class="chem-sub">3</span>COOH + C<span class="chem-sub">2</span>H<span class="chem-sub">5</span>OH <span class="inline-flex flex-col text-center leading-none align-middle text-xs mx-1"><span>H<span class="chem-sub">2</span>SO<span class="chem-sub">4</span> đặc, t&deg;</span><span class="border-t border-slate-800 pt-0.5">&#8652;</span></span> CH<span class="chem-sub">3</span>COOC<span class="chem-sub">2</span>H<span class="chem-sub">5</span> + H<span class="chem-sub">2</span>O<br/>
+          Gắn số thứ tự phương trình hoá học của các phản ứng lần lượt theo tên gọi: Phản ứng với thuốc thử Tollens, phản ứng trung hoà acid - base, phản ứng este hoá, phản ứng tạo iodoform và sắp xếp theo trình tự thành dãy bốn số.`,
+          answer: "1342",
+          acceptedAnswers: ["1342"],
+          explanation: `
+            <p><strong>Đáp án: 1342</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Phản ứng với thuốc thử Tollens: <strong>(1)</strong></li>
+              <li>Phản ứng trung hoà acid - base: <strong>(3)</strong></li>
+              <li>Phản ứng este hoá: <strong>(4)</strong></li>
+              <li>Phản ứng tạo iodoform: <strong>(2)</strong></li>
+            </ul>
+            <p class="mt-1">Sắp xếp theo đúng trình tự yêu cầu ta được dãy bốn số: <strong>1342</strong>.</p>
+          `
+        },
+        {
+          id: 25,
+          text: `Trong nước thải của một nhà máy, hàm lượng ion ammonium là 192 mg/L. Để xử lí ion ammonium về nồng độ cho phép không vượt quá 5 mg/L (theo quy chuẩn Việt Nam), người ta tiến hành xử lí nước thải theo phương pháp Anammox (Anaerobic Ammonium Oxidation).<br/>
+          Phương pháp này gồm 2 giai đoạn:<br/>
+          Giai đoạn 1: Oxi hóa ion ammonium thành ion nitrite theo phản ứng sau: (HCO<span class="chem-sub">3</span><span class="chem-sup">&minus;</span> dùng dư 10% so với lượng phản ứng):<br/>
+          <div class="my-1 font-medium text-center">2NH<span class="chem-sub">4</span><span class="chem-sup">+</span> + 3O<span class="chem-sub">2</span> + 4HCO<span class="chem-sub">3</span><span class="chem-sup">&minus;</span> &rarr; 2NO<span class="chem-sub">2</span><span class="chem-sup">&minus;</span> + 4CO<span class="chem-sub">2</span> + 6H<span class="chem-sub">2</span>O</div>
+          Giai đoạn 2: Diễn ra trong điều kiện yếm khí, ion ammonium sẽ được oxi hóa trực tiếp thành khí nitrogen theo phản ứng:<br/>
+          <div class="my-1 font-medium text-center">NH<span class="chem-sub">4</span><span class="chem-sup">+</span> + NO<span class="chem-sub">2</span><span class="chem-sup">&minus;</span> &rarr; N<span class="chem-sub">2</span> + 2H<span class="chem-sub">2</span>O</div>
+          Biết các phản ứng xảy ra hoàn toàn. Tính khối lượng (kg) NaHCO<span class="chem-sub">3</span> tối thiểu cần dùng để xử lí 1000 m<span class="chem-sup">3</span> nước thải trên. (Làm tròn kết quả đến hàng đơn vị)`,
+          answer: "960",
+          acceptedAnswers: ["960"],
+          explanation: `
+            <p><strong>Đáp án: 960</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Thể tích nước thải V = 1000 m<span class="chem-sup">3</span> = 10<span class="chem-sup">6</span> L.</li>
+              <li>Hàm lượng NH<span class="chem-sub">4</span><span class="chem-sup">+</span> cần xử lí: 192 &minus; 5 = 187 mg/L &rarr; m<span class="chem-sub">NH<span class="chem-sub">4</span><span class="chem-sup">+</span> xử lí</span> = 187 &times; 10<span class="chem-sup">6</span> mg = 187000 g.</li>
+              <li>Tổng số mol NH<span class="chem-sub">4</span><span class="chem-sup">+</span> cần xử lí: n<span class="chem-sub">NH<span class="chem-sub">4</span><span class="chem-sup">+</span></span> = 187000 / 18 mol.</li>
+              <li>Cộng hai phương trình giai đoạn 1 và 2 (nhân đôi giai đoạn 2):<br/>
+              4NH<span class="chem-sub">4</span><span class="chem-sup">+</span> + 3O<span class="chem-sub">2</span> + 4HCO<span class="chem-sub">3</span><span class="chem-sup">&minus;</span> &rarr; 2N<span class="chem-sub">2</span> + 4CO<span class="chem-sub">2</span> + 10H<span class="chem-sub">2</span>O.<br/>
+              Ta thấy tỉ lệ mol phản ứng: n<span class="chem-sub">HCO<span class="chem-sub">3</span><span class="chem-sup">&minus;</span> pứ</span> = n<span class="chem-sub">NH<span class="chem-sub">4</span><span class="chem-sup">+</span></span> = 187000 / 18 mol.</li>
+              <li>Do dùng dư 10% nên n<span class="chem-sub">NaHCO<span class="chem-sub">3</span></span> = 1,1 &times; (187000 / 18) mol.<br/>
+              &rarr; m<span class="chem-sub">NaHCO<span class="chem-sub">3</span></span> = 1,1 &times; (187000 / 18) &times; 84 = 959933,3 g &approx; <strong>960 kg</strong>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 26,
+          text: `Khi trộn butane (C<span class="chem-sub">4</span>H<span class="chem-sub">10</span>) với chlorine và chiếu sáng tử ngoại, có thể thu được tối đa bao nhiêu sản phẩm thế monohalogen là đồng phân cấu tạo của nhau?`,
+          answer: "4",
+          acceptedAnswers: ["4", "6"],
+          explanation: `
+            <p><strong>Đáp án chuẩn hóa học: 4</strong> (<em>Lưu ý: File hướng dẫn giải gốc của đề ghi 6</em>)</p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Alkane C<span class="chem-sub">4</span>H<span class="chem-sub">10</span> có 2 đồng phân cấu tạo là butane (CH<span class="chem-sub">3</span>&minus;CH<span class="chem-sub">2</span>&minus;CH<span class="chem-sub">2</span>&minus;CH<span class="chem-sub">3</span>) và isobutane (CH<span class="chem-sub">3</span>&minus;CH(CH<span class="chem-sub">3</span>)&minus;CH<span class="chem-sub">3</span>):
+                <br/>+ CH<span class="chem-sub">3</span>&minus;CH<span class="chem-sub">2</span>&minus;CH<span class="chem-sub">2</span>&minus;CH<span class="chem-sub">3</span> khi thế 1 nguyên tử Cl cho <strong>2</strong> đồng phân cấu tạo (1-chlorobutane và 2-chlorobutane).
+                <br/>+ CH<span class="chem-sub">3</span>&minus;CH(CH<span class="chem-sub">3</span>)&minus;CH<span class="chem-sub">3</span> khi thế 1 nguyên tử Cl cho <strong>2</strong> đồng phân cấu tạo (1-chloro-2-methylpropane và 2-chloro-2-methylpropane).
+              </li>
+              <li>Tổng cộng thu được tối đa 2 + 2 = <strong>4</strong> đồng phân cấu tạo (nếu gọi riêng "butane" là đồng phân mạch không nhánh thì thu được 2 sản phẩm).</li>
+              <li><em>Ghi chú đối chiếu đề gốc:</em> Trong tài liệu hướng dẫn giải đính kèm tệp PDF gốc ghi nhầm C<span class="chem-sub">4</span>H<span class="chem-sub">10</span> có 3 đồng phân (viết nhầm công thức isopentane CH<span class="chem-sub">3</span>&minus;CH(CH<span class="chem-sub">3</span>)&minus;CH<span class="chem-sub">2</span>&minus;CH<span class="chem-sub">3</span> cho 4 sản phẩm) nên ra đáp án 6. Hệ thống chấp nhận cả <strong>4</strong> và <strong>6</strong> để đảm bảo công bằng cho thí sinh.</li>
+            </ul>
+          `
+        },
+        {
+          id: 27,
+          text: `Một trong các loại lon cà phê tự làm nóng có thành phần làm nóng gồm một dung dịch rất loãng của sodium hydroxide và m gam calcium oxide. Nhờ đó, 210 mL cà phê trong lon được làm nóng lên khoảng 40 &deg;C so với nhiệt độ cà phê ban đầu. Phương trình nhiệt hóa học của phản ứng làm nóng cà phê trong lon như sau: CaO(<i>s</i>) + H<span class="chem-sub">2</span>O(<i>l</i>) &rarr; Ca(OH)<span class="chem-sub">2</span>(<i>aq</i>) &nbsp; &Delta;<span class="chem-sub">r</span>H<span class="chem-sup">o</span><span class="chem-sub">298</span> = &minus;82 kJ<br/>
+          Xác định giá trị của m. Biết để làm 1 gam cà phê trong lon nóng lên 1 &deg;C cần cung cấp 4,18 J. Cho khối lượng riêng của cà phê trong lon là D = 1 g/cm<span class="chem-sup">3</span>. Phần cà phê bên trong chỉ nhận được tối đa 60% lượng nhiệt tỏa ra. (Làm tròn kết quả đến hàng đơn vị)`,
+          answer: "40",
+          acceptedAnswers: ["40"],
+          explanation: `
+            <p><strong>Đáp án: 40</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Khối lượng cà phê trong lon: m<span class="chem-sub">cà phê</span> = V &times; D = 210 &times; 1 = 210 g.</li>
+              <li>Nhiệt lượng cà phê cần thu vào để nóng lên 40 &deg;C:<br/>
+              Q<span class="chem-sub">thu</span> = m &times; c &times; &Delta;t = 210 &times; 4,18 &times; 40 = 35112 J = 35,112 kJ.</li>
+              <li>Do cà phê chỉ nhận được tối đa 60% nhiệt lượng phản ứng tỏa ra nên:<br/>
+              Q<span class="chem-sub">tỏa</span> &times; 60% = Q<span class="chem-sub">thu</span> &hArr; (m / 56) &times; 82 &times; 0,6 = 35,112.</li>
+              <li>Giải phương trình: m = (35,112 &times; 56) / (82 &times; 0,6) = 39,9648 g &approx; <strong>40</strong>.</li>
+            </ul>
+          `
+        },
+        {
+          id: 28,
+          text: `Trong công nghiệp, người ta tách Al bằng phương pháp điện phân nóng chảy Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span> với điện cực bằng than chì. Để sản xuất được 1 tấn Al thì lượng than chì bị tiêu hao là x tấn và cần y tấn quặng bauxite chứa 42% Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span>.2H<span class="chem-sub">2</span>O (các thành phần còn lại không chứa Al). Biết khí thoát ra ở anode gồm 40% CO và 60% CO<span class="chem-sub">2</span> về thể tích. Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span> được tách hoàn toàn từ quặng và hiệu suất quá trình điện phân là 90%. Tính tổng giá trị (x + y). (Làm tròn kết quả đến hàng phần trăm)`,
+          answer: "7,18",
+          acceptedAnswers: ["7,18", "7.18"],
+          explanation: `
+            <p><strong>Đáp án: 7,18</strong></p>
+            <ul class="list-disc pl-5 space-y-1 mt-1">
+              <li>Quy ước 1 tấn ứng với 10<span class="chem-sup">6</span> gam. Số mol Al sản xuất được: n<span class="chem-sub">Al</span> = 10<span class="chem-sup">6</span> / 27 mol (tức 1/27 triệu mol).</li>
+              <li>Sơ đồ phản ứng: Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span>.2H<span class="chem-sub">2</span>O &rarr; Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span> &rarr; 2Al (H = 90%).<br/>
+              Số mol Al<span class="chem-sub">2</span>O<span class="chem-sub">3</span>.2H<span class="chem-sub">2</span>O (M = 138) cần dùng: n<span class="chem-sub">quặng tinh</span> = (1/54) &times; (100/90) triệu mol.<br/>
+              Khối lượng quặng bauxite 42%: y = (1/54) &times; (100/90) &times; 138 &times; (100/42) = <strong>6,75926 tấn</strong>.</li>
+              <li>Theo bảo toàn electron: Al<span class="chem-sup">3+</span> + 3e &rarr; Al &rArr; n<span class="chem-sub">e</span> = 3 &times; (1/27) = 1/9 triệu mol.<br/>
+              Ở anode, đặt n<span class="chem-sub">CO</span> = 2a và n<span class="chem-sub">CO<span class="chem-sub">2</span></span> = 3a (tỉ lệ 40% : 60%).<br/>
+              Quá trình nhường e: C &rarr; C<span class="chem-sup">+2</span> + 2e (2a mol) và C &rarr; C<span class="chem-sup">+4</span> + 4e (3a mol).<br/>
+              Bảo toàn electron: 2 &times; 2a + 4 &times; 3a = 16a = 1/9 &rArr; a = 1/144 triệu mol.<br/>
+              Tổng mol than chì tiêu hao: n<span class="chem-sub">C</span> = 5a = 5/144 triệu mol &rArr; x = (5/144) &times; 12 = 5/12 = <strong>0,41667 tấn</strong>.</li>
+              <li>Tổng giá trị: x + y = 0,41667 + 6,75926 = 7,1759 &approx; <strong>7,18</strong>.</li>
+            </ul>
+          `
+        }
+      ]
+    };
+
+    // =========================================================================
+    // 3. QUẢN LÝ TRẠNG THÁI ỨNG DỤNG
+    // =========================================================================
+    const state = {
+      mode: "practice",          // "practice" | "exam"
+      practiceTimerType: "countdown", // "countdown" | "countup"
+      started: false,
+      submitted: false,
+      secondsRemaining: 50 * 60,
+      secondsElapsed: 0,
+      timerInterval: null,
+      studentName: "",
+      studentId: "",
+      answers: {
+        part1: {}, // { 1: "A", ... }
+        part2: {}, // { 19: { a: true, b: false, ... } }
+        part3: {}  // { 23: "4", ... }
+      },
+      checkedInPractice: {} // { 1: true, 19: true, ... }
+    };
+
+    // =========================================================================
+    // 4. RENDER GIAO DIỆN ĐỀ THI VÀ BẢNG ĐIỀU HƯỚNG
+    // =========================================================================
+    function renderAllQuestions() {
+      renderPart1();
+      renderPart2();
+      renderPart3();
+      renderPalette();
+      updateProgress();
+    }
+
+    function renderPart1() {
+      const container = document.getElementById("part1Questions");
+      container.innerHTML = EXAM_DATA.part1.map((q) => {
+        const userAns = state.answers.part1[q.id];
+        const isRevealed = state.submitted || (state.mode === "practice" && state.checkedInPractice[q.id]);
+
+        const optionsHtml = Object.entries(q.options).map(([key, val]) => {
+          let cardClass = "border-slate-200 hover:border-blue-400 hover:bg-blue-50/30 bg-white";
+          let badgeClass = "bg-slate-100 text-slate-700 border-slate-300";
+          let statusIcon = "";
+
+          if (isRevealed) {
+            if (key === q.answer) {
+              cardClass = "border-emerald-500 bg-emerald-50/80 ring-1 ring-emerald-500";
+              badgeClass = "bg-emerald-600 text-white border-emerald-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-emerald-700 shrink-0">&#10003; Đáp án đúng</span>`;
+            } else if (userAns === key && key !== q.answer) {
+              cardClass = "border-rose-500 bg-rose-50/80 ring-1 ring-rose-500";
+              badgeClass = "bg-rose-600 text-white border-rose-600";
+              statusIcon = `<span class="ml-auto text-xs font-bold text-rose-700 shrink-0">&#10007; Bạn chọn</span>`;
+            } else {
+              cardClass = "border-slate-200 bg-slate-50/50 opacity-80";
+            }
+          } else if (userAns === key) {
+            cardClass = "border-blue-600 bg-blue-50/70 ring-1 ring-blue-600";
+            badgeClass = "bg-blue-600 text-white border-blue-600";
+          }
+
+          return `
+            <button type="button"
+              onclick="selectPart1(${q.id}, '${key}')"
+              ${state.submitted ? "disabled" : ""}
+              class="option-card w-full text-left flex items-start gap-3 p-3 sm:p-3.5 rounded-xl border ${cardClass} cursor-pointer disabled:cursor-default">
+              <span class="w-7 h-7 rounded-lg border ${badgeClass} flex items-center justify-center font-bold text-xs sm:text-sm shrink-0 mt-0.5">
+                ${key}
+              </span>
+              <span class="text-sm sm:text-[15px] text-slate-800 leading-relaxed flex-1">${val}</span>
+              ${statusIcon}
+            </button>
+          `;
+        }).join("");
+
+        return `
+          ${q.groupIntro || ""}
+          <article id="question-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 scroll-mt-24">
+            <div class="flex items-start justify-between gap-2 mb-3">
+              <div class="text-sm sm:text-[15.5px] text-slate-900 leading-relaxed">
+                <span class="font-extrabold text-blue-800 mr-1">Câu ${q.id}:</span>
+                ${q.text}
+              </div>
+            </div>
+
+            <div class="space-y-2.5 mt-3">
+              ${optionsHtml}
+            </div>
+
+            ${renderPracticeActionAndSolution(q.id, q.explanation, isRevealed)}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPart2() {
+      const container = document.getElementById("part2Questions");
+      container.innerHTML = EXAM_DATA.part2.map((q) => {
+        const userObj = state.answers.part2[q.id] || {};
+        const isRevealed = state.submitted || (state.mode === "practice" && state.checkedInPractice[q.id]);
+
+        const rowsHtml = q.statements.map((st) => {
+          const val = userObj[st.key]; // true | false | undefined
+          let rowBg = "bg-white";
+          let feedbackHtml = "";
+
+          if (isRevealed) {
+            const isCorrect = val === st.answer;
+            rowBg = val === undefined
+              ? "bg-amber-50/40"
+              : (isCorrect ? "bg-emerald-50/60" : "bg-rose-50/60");
+            feedbackHtml = `
+              <div class="mt-1.5 text-xs font-bold ${isCorrect ? "text-emerald-700" : "text-rose-700"}">
+                Đáp án: ${st.answer ? "Đúng" : "Sai"}
+                ${val === undefined ? " (Chưa chọn)" : (isCorrect ? " • Chính xác" : " • Sai")}
+              </div>
+            `;
+          }
+
+          const trueBtnClass = val === true
+            ? (isRevealed ? (st.answer === true ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-blue-600 text-white border-blue-600")
+            : (isRevealed && st.answer === true ? "bg-emerald-100 text-emerald-800 border-emerald-500 font-bold" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50");
+
+          const falseBtnClass = val === false
+            ? (isRevealed ? (st.answer === false ? "bg-emerald-600 text-white border-emerald-600" : "bg-rose-600 text-white border-rose-600") : "bg-blue-600 text-white border-blue-600")
+            : (isRevealed && st.answer === false ? "bg-emerald-100 text-emerald-800 border-emerald-500 font-bold" : "bg-white text-slate-700 border-slate-300 hover:bg-slate-50");
+
+          return `
+            <div class="p-3 sm:p-3.5 rounded-xl border border-slate-200 ${rowBg} flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div class="text-sm sm:text-[15px] text-slate-800 leading-relaxed flex-1">
+                <span class="font-bold text-indigo-800 mr-1">${st.key})</span>
+                ${st.text}
+                ${feedbackHtml}
+              </div>
+              <div class="flex items-center gap-2 shrink-0 self-end sm:self-center">
+                <button type="button"
+                  onclick="selectPart2(${q.id}, '${st.key}', true)"
+                  ${state.submitted ? "disabled" : ""}
+                  class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer disabled:cursor-default ${trueBtnClass}">
+                  Đúng
+                </button>
+                <button type="button"
+                  onclick="selectPart2(${q.id}, '${st.key}', false)"
+                  ${state.submitted ? "disabled" : ""}
+                  class="px-3.5 py-2 rounded-xl border text-xs sm:text-sm font-semibold transition cursor-pointer disabled:cursor-default ${falseBtnClass}">
+                  Sai
+                </button>
+              </div>
+            </div>
+          `;
+        }).join("");
+
+        return `
+          <article id="question-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 scroll-mt-24">
+            <div class="text-sm sm:text-[15.5px] text-slate-900 leading-relaxed mb-3.5">
+              <span class="font-extrabold text-indigo-800 mr-1">Câu ${q.id}:</span>
+              ${q.text}
+            </div>
+            <div class="space-y-2.5">
+              ${rowsHtml}
+            </div>
+            ${renderPracticeActionAndSolution(q.id, q.explanation, isRevealed)}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPart3() {
+      const container = document.getElementById("part3Questions");
+      container.innerHTML = EXAM_DATA.part3.map((q) => {
+        const userVal = state.answers.part3[q.id] || "";
+        const isRevealed = state.submitted || (state.mode === "practice" && state.checkedInPractice[q.id]);
+        const isCorrect = checkPart3Answer(q, userVal);
+
+        let inputBorder = "border-slate-300 focus:ring-teal-500";
+        let statusBadge = "";
+        if (isRevealed) {
+          if (isCorrect) {
+            inputBorder = "border-emerald-500 bg-emerald-50/60 text-emerald-900 font-bold";
+            statusBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-emerald-100 text-emerald-800 text-xs font-bold">&#10003; Chính xác (Đáp án: ${q.answer})</span>`;
+          } else {
+            inputBorder = "border-rose-500 bg-rose-50/60 text-rose-900 font-bold";
+            statusBadge = `<span class="inline-flex items-center gap-1 px-3 py-1 rounded-xl bg-rose-100 text-rose-800 text-xs font-bold">&#10007; Chưa đúng • Đáp án chuẩn: ${q.answer}</span>`;
+          }
+        }
+
+        return `
+          <article id="question-${q.id}" class="bg-white rounded-2xl border border-slate-200 shadow-sm p-4 sm:p-6 scroll-mt-24">
+            <div class="text-sm sm:text-[15.5px] text-slate-900 leading-relaxed mb-4">
+              <span class="font-extrabold text-teal-800 mr-1">Câu ${q.id}:</span>
+              ${q.text}
+            </div>
+
+            <div class="flex flex-wrap items-center gap-3 bg-slate-50 p-3.5 rounded-xl border border-slate-200">
+              <label for="input-q-${q.id}" class="text-xs sm:text-sm font-bold text-slate-700">Đáp số của bạn:</label>
+              <input id="input-q-${q.id}"
+                type="text"
+                inputmode="decimal"
+                value="${escapeHtml(userVal)}"
+                oninput="inputPart3(${q.id}, this.value)"
+                ${state.submitted ? "disabled" : ""}
+                placeholder="Nhập kết quả..."
+                class="w-40 sm:w-48 px-3.5 py-2 rounded-xl border ${inputBorder} text-sm sm:text-base font-mono focus:outline-none focus:ring-2" />
+              ${statusBadge}
+            </div>
+
+            ${renderPracticeActionAndSolution(q.id, q.explanation, isRevealed)}
+          </article>
+        `;
+      }).join("");
+    }
+
+    function renderPracticeActionAndSolution(qId, explanationHtml, isRevealed) {
+      let practiceBtn = "";
+      if (state.mode === "practice" && !state.submitted) {
+        practiceBtn = `
+          <div class="mt-3.5 pt-3 border-t border-slate-100 flex items-center justify-end">
+            <button type="button" onclick="togglePracticeCheck(${qId})"
+              class="inline-flex items-center gap-1.5 px-3.5 py-1.5 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ${
+                isRevealed
+                  ? "bg-slate-100 text-slate-700 hover:bg-slate-200"
+                  : "bg-emerald-50 text-emerald-700 border border-emerald-300 hover:bg-emerald-100"
+              }">
+              <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M9 12.75L11.25 15 15 9.75M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
+              </svg>
+              <span>${isRevealed ? "Ẩn lời giải" : "Kiểm tra câu này"}</span>
+            </button>
+          </div>
+        `;
+      }
+
+      const solutionBox = isRevealed
+        ? `
+          <div class="mt-3 p-4 rounded-xl bg-amber-50/70 border border-amber-200 text-xs sm:text-sm text-slate-800 leading-relaxed">
+            <div class="font-bold text-amber-900 uppercase tracking-wide text-xs mb-1.5 flex items-center gap-1.5">
+              <span>&#128161; Hướng dẫn giải chi tiết:</span>
+            </div>
+            ${explanationHtml}
+          </div>
+        `
+        : "";
+
+      return practiceBtn + solutionBox;
+    }
+
+    function renderPalette() {
+      const p1 = document.getElementById("palettePart1");
+      const p2 = document.getElementById("palettePart2");
+      const p3 = document.getElementById("palettePart3");
+
+      p1.innerHTML = EXAM_DATA.part1.map((q) => createPaletteBtn(q.id, getQuestionStatus(q.id))).join("");
+      p2.innerHTML = EXAM_DATA.part2.map((q) => createPaletteBtn(q.id, getQuestionStatus(q.id))).join("");
+      p3.innerHTML = EXAM_DATA.part3.map((q) => createPaletteBtn(q.id, getQuestionStatus(q.id))).join("");
+    }
+
+    function createPaletteBtn(qId, status) {
+      let cls = "bg-slate-100 text-slate-700 border-slate-300 hover:bg-slate-200";
+      if (status === "answered") cls = "bg-blue-600 text-white border-blue-600 shadow-xs";
+      if (status === "correct") cls = "bg-emerald-500 text-white border-emerald-600 shadow-xs";
+      if (status === "wrong") cls = "bg-rose-500 text-white border-rose-600 shadow-xs";
+      if (status === "partial") cls = "bg-amber-500 text-white border-amber-600 shadow-xs";
+
+      return `
+        <button type="button" onclick="scrollToQuestion(${qId})"
+          class="h-9 rounded-xl border text-xs font-bold transition cursor-pointer flex items-center justify-center ${cls}">
+          ${qId}
+        </button>
+      `;
+    }
+
+    function getQuestionStatus(qId) {
+      const isRevealed = state.submitted || (state.mode === "practice" && state.checkedInPractice[qId]);
+
+      if (qId <= 18) {
+        const q = EXAM_DATA.part1.find((item) => item.id === qId);
+        const ans = state.answers.part1[qId];
+        if (!ans) return isRevealed ? "wrong" : "unanswered";
+        if (isRevealed) return ans === q.answer ? "correct" : "wrong";
+        return "answered";
+      }
+
+      if (qId <= 22) {
+        const q = EXAM_DATA.part2.find((item) => item.id === qId);
+        const obj = state.answers.part2[qId] || {};
+        const answeredCount = Object.keys(obj).length;
+        if (isRevealed) {
+          let right = 0;
+          q.statements.forEach((st) => {
+            if (obj[st.key] === st.answer) right++;
+          });
+          if (right === 4) return "correct";
+          if (right === 0) return "wrong";
+          return "partial";
+        }
+        return answeredCount > 0 ? "answered" : "unanswered";
+      }
+
+      const q = EXAM_DATA.part3.find((item) => item.id === qId);
+      const val = (state.answers.part3[qId] || "").trim();
+      if (!val) return isRevealed ? "wrong" : "unanswered";
+      if (isRevealed) return checkPart3Answer(q, val) ? "correct" : "wrong";
+      return "answered";
+    }
+
+    // =========================================================================
+    // 5. XỬ LÝ TƯƠNG TÁC NGƯỜI DÙNG
+    // =========================================================================
+    function selectPart1(qId, optionKey) {
+      if (state.submitted) return;
+      state.answers.part1[qId] = optionKey;
+      renderPart1();
+      renderPalette();
+      updateProgress();
+    }
+
+    function selectPart2(qId, subKey, boolVal) {
+      if (state.submitted) return;
+      if (!state.answers.part2[qId]) state.answers.part2[qId] = {};
+      state.answers.part2[qId][subKey] = boolVal;
+      renderPart2();
+      renderPalette();
+      updateProgress();
+    }
+
+    function inputPart3(qId, val) {
+      if (state.submitted) return;
+      state.answers.part3[qId] = val;
+      renderPalette();
+      updateProgress();
+    }
+
+    function togglePracticeCheck(qId) {
+      if (state.mode !== "practice" || state.submitted) return;
+      state.checkedInPractice[qId] = !state.checkedInPractice[qId];
+      if (qId <= 18) renderPart1();
+      else if (qId <= 22) renderPart2();
+      else renderPart3();
+      renderPalette();
+    }
+
+    function scrollToQuestion(qId) {
+      const el = document.getElementById(`question-${qId}`);
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function countCompletedQuestions() {
+      let count = 0;
+      for (let i = 1; i <= 18; i++) {
+        if (state.answers.part1[i]) count++;
+      }
+      for (let i = 19; i <= 22; i++) {
+        const obj = state.answers.part2[i];
+        if (obj && Object.keys(obj).length === 4) count++;
+      }
+      for (let i = 23; i <= 28; i++) {
+        if ((state.answers.part3[i] || "").trim() !== "") count++;
+      }
+      return count;
+    }
+
+    function updateProgress() {
+      const done = countCompletedQuestions();
+      document.getElementById("progressBadge").textContent = `Đã làm: ${done}/28`;
+    }
+
+    // =========================================================================
+    // 6. CHẤM ĐIỂM CHUẨN CẤU TRÚC TN THPT 2025
+    // =========================================================================
+    function normalizeNumberString(str) {
+      return String(str || "")
+        .trim()
+        .replace(/\s+/g, "")
+        .replace(",", ".");
+    }
+
+    function checkPart3Answer(questionObj, userVal) {
+      const normUser = normalizeNumberString(userVal);
+      if (!normUser) return false;
+      return questionObj.acceptedAnswers.some((acc) => normalizeNumberString(acc) === normUser);
+    }
+
+    function gradeExam() {
+      // Phần I: 0,25đ / câu đúng
+      let p1Correct = 0;
+      EXAM_DATA.part1.forEach((q) => {
+        if (state.answers.part1[q.id] === q.answer) p1Correct++;
+      });
+      const p1Score = p1Correct * 0.25;
+
+      // Phần II: Đúng 1 ý: 0,1đ | 2 ý: 0,25đ | 3 ý: 0,5đ | 4 ý: 1,0đ
+      const part2Table = { 0: 0, 1: 0.1, 2: 0.25, 3: 0.5, 4: 1.0 };
+      let p2Score = 0;
+      let p2SubCorrect = 0;
+      EXAM_DATA.part2.forEach((q) => {
+        const obj = state.answers.part2[q.id] || {};
+        let rightInQ = 0;
+        q.statements.forEach((st) => {
+          if (obj[st.key] === st.answer) rightInQ++;
+        });
+        p2SubCorrect += rightInQ;
+        p2Score += part2Table[rightInQ];
+      });
+
+      // Phần III: 0,25đ / câu đúng
+      let p3Correct = 0;
+      EXAM_DATA.part3.forEach((q) => {
+        if (checkPart3Answer(q, state.answers.part3[q.id])) p3Correct++;
+      });
+      const p3Score = p3Correct * 0.25;
+
+      const total = p1Score + p2Score + p3Score;
+      return {
+        total,
+        p1Score,
+        p1Correct,
+        p2Score,
+        p2SubCorrect,
+        p3Score,
+        p3Correct
+      };
+    }
+
+    function formatVNScore(num) {
+      return num.toFixed(2).replace(".", ",");
+    }
+
+    function submitExam(autoByTimeout = false) {
+      if (state.submitted) return;
+      state.submitted = true;
+      clearInterval(state.timerInterval);
+
+      document.getElementById("confirmModal").classList.add("hidden");
+
+      const res = gradeExam();
+      document.getElementById("scoreTotal").textContent = formatVNScore(res.total);
+      document.getElementById("scorePart1").textContent = `${formatVNScore(res.p1Score)} đ`;
+      document.getElementById("correctPart1").textContent = `Đúng ${res.p1Correct}/18`;
+      document.getElementById("scorePart2").textContent = `${formatVNScore(res.p2Score)} đ`;
+      document.getElementById("correctPart2").textContent = `${res.p2SubCorrect}/16 ý đúng`;
+      document.getElementById("scorePart3").textContent = `${formatVNScore(res.p3Score)} đ`;
+      document.getElementById("correctPart3").textContent = `Đúng ${res.p3Correct}/6`;
+
+      const nameDisplay = state.studentName || "Tự do";
+      const idDisplay = state.studentId ? ` • SBD: ${state.studentId}` : "";
+      const timeUsed = formatTime(state.secondsElapsed);
+      const modeName = state.mode === "exam" ? "Thi thật" : "Tự luyện";
+      document.getElementById("resultStudentMeta").textContent =
+        `Thí sinh: ${nameDisplay}${idDisplay} • Chế độ: ${modeName} • Thời gian làm bài: ${timeUsed}${autoByTimeout ? " (Hết giờ tự động thu bài)" : ""}`;
+
+      document.getElementById("resultBanner").classList.remove("hidden");
+      document.getElementById("btnSubmitExam").textContent = "Đã nộp bài";
+      document.getElementById("btnSubmitExam").disabled = true;
+      document.getElementById("btnSubmitExam").classList.replace("bg-blue-600", "bg-slate-400");
+      document.getElementById("btnSubmitSide").textContent = "Đã hoàn thành";
+      document.getElementById("btnSubmitSide").disabled = true;
+      document.getElementById("btnSubmitSide").classList.replace("bg-blue-600", "bg-slate-400");
+
+      renderAllQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    // =========================================================================
+    // 7. ĐỒNG HỒ BẤM GIỜ & CHUYỂN ĐỔI CHẾ ĐỘ
+    // =========================================================================
+    function formatTime(totalSec) {
+      const mins = Math.floor(totalSec / 60);
+      const secs = totalSec % 60;
+      return `${String(mins).padStart(2, "0")}:${String(secs).padStart(2, "0")}`;
+    }
+
+    function startTimer() {
+      clearInterval(state.timerInterval);
+      updateTimerUI();
+
+      state.timerInterval = setInterval(() => {
+        if (state.submitted) {
+          clearInterval(state.timerInterval);
+          return;
+        }
+
+        state.secondsElapsed++;
+
+        const isCountdown = state.mode === "exam" || state.practiceTimerType === "countdown";
+        if (isCountdown) {
+          if (state.secondsRemaining > 0) {
+            state.secondsRemaining--;
+            updateTimerUI();
+          }
+          if (state.secondsRemaining <= 0) {
+            clearInterval(state.timerInterval);
+            submitExam(true);
+          }
+        } else {
+          updateTimerUI();
+        }
+      }, 1000);
+    }
+
+    function updateTimerUI() {
+      const timerText = document.getElementById("timerText");
+      const timerBox = document.getElementById("timerBox");
+      const isCountdown = state.mode === "exam" || state.practiceTimerType === "countdown";
+
+      if (isCountdown) {
+        timerText.textContent = formatTime(state.secondsRemaining);
+        if (state.secondsRemaining <= 300) {
+          timerBox.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-rose-100 border border-rose-300 text-rose-800 font-mono font-bold text-sm sm:text-base animate-pulse";
+        } else {
+          timerBox.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-amber-50 border border-amber-200 text-amber-900 font-mono font-bold text-sm sm:text-base shadow-inner";
+        }
+      } else {
+        timerText.textContent = formatTime(state.secondsElapsed);
+        timerBox.className = "flex items-center gap-1.5 px-3 py-1.5 rounded-xl bg-emerald-50 border border-emerald-200 text-emerald-900 font-mono font-bold text-sm sm:text-base shadow-inner";
+      }
+    }
+
+    function syncModeUI() {
+      const label = document.getElementById("currentModeLabel");
+      const dot = document.getElementById("modeDot");
+      if (state.mode === "exam") {
+        label.textContent = "Chế độ: Thi thật";
+        dot.className = "w-2 h-2 rounded-full bg-blue-600";
+      } else {
+        label.textContent = "Chế độ: Tự luyện";
+        dot.className = "w-2 h-2 rounded-full bg-emerald-500";
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, "&amp;")
+        .replace(/</g, "&lt;")
+        .replace(/>/g, "&gt;")
+        .replace(/"/g, "&quot;");
+    }
+
+    // =========================================================================
+    // 8. GẮN SỰ KIỆN KHỞI TẠO
+    // =========================================================================
+    document.addEventListener("DOMContentLoaded", () => {
+      renderAllQuestions();
+
+      // Radio mode styling in Start Modal
+      const modeRadios = document.querySelectorAll('input[name="examMode"]');
+      modeRadios.forEach((radio) => {
+        radio.addEventListener("change", (e) => {
+          const val = e.target.value;
+          const cardP = document.getElementById("cardModePractice");
+          const cardE = document.getElementById("cardModeExam");
+          const optP = document.getElementById("practiceTimerOption");
+
+          if (val === "practice") {
+            cardP.className = "flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-emerald-500 bg-emerald-50/60 cursor-pointer transition";
+            cardE.className = "flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-blue-400 bg-white cursor-pointer transition";
+            optP.classList.remove("hidden");
+          } else {
+            cardE.className = "flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-blue-600 bg-blue-50/60 cursor-pointer transition";
+            cardP.className = "flex items-start gap-3.5 p-3.5 rounded-2xl border-2 border-slate-200 hover:border-emerald-400 bg-white cursor-pointer transition";
+            optP.classList.add("hidden");
+          }
+        });
+      });
+
+      // Start Exam Button
+      document.getElementById("btnStartExam").addEventListener("click", () => {
+        const selectedMode = document.querySelector('input[name="examMode"]:checked').value;
+        const selectedTimerType = document.querySelector('input[name="practiceTimerType"]:checked').value;
+
+        state.mode = selectedMode;
+        state.practiceTimerType = selectedTimerType;
+        state.studentName = document.getElementById("inputStudentName").value.trim();
+        state.studentId = document.getElementById("inputStudentId").value.trim();
+
+        // Nếu chuyển sang Thi thật thì ẩn toàn bộ giải thích đang mở
+        if (state.mode === "exam") {
+          state.checkedInPractice = {};
+        }
+
+        if (!state.started) {
+          state.started = true;
+          state.secondsRemaining = 50 * 60;
+          state.secondsElapsed = 0;
+          startTimer();
+        } else {
+          updateTimerUI();
+        }
+
+        syncModeUI();
+        renderAllQuestions();
+        document.getElementById("startModal").classList.add("hidden");
+      });
+
+      // Open Mode Switch Modal
+      document.getElementById("btnOpenModeModal").addEventListener("click", () => {
+        if (state.submitted) return;
+        document.getElementById("startModal").classList.remove("hidden");
+      });
+
+      // Open Confirm Submit Modal
+      function openConfirmModal() {
+        if (state.submitted) return;
+        const done = countCompletedQuestions();
+        document.getElementById("confirmSummaryText").textContent =
+          `Bạn đã hoàn thành ${done}/28 câu hỏi. Sau khi nộp bài, hệ thống sẽ chấm điểm theo thang 10 và hiển thị đáp án, lời giải chi tiết.`;
+        document.getElementById("confirmModal").classList.remove("hidden");
+      }
+
+      document.getElementById("btnSubmitExam").addEventListener("click", openConfirmModal);
+      document.getElementById("btnSubmitSide").addEventListener("click", openConfirmModal);
+
+      document.getElementById("btnCancelSubmit").addEventListener("click", () => {
+        document.getElementById("confirmModal").classList.add("hidden");
+      });
+
+      document.getElementById("btnConfirmSubmit").addEventListener("click", () => {
+        submitExam(false);
+      });
+
+      // Retake Exam
+      document.getElementById("btnRetakeExam").addEventListener("click", () => {
+        state.submitted = false;
+        state.started = false;
+        state.secondsRemaining = 50 * 60;
+        state.secondsElapsed = 0;
+        state.answers = { part1: {}, part2: {}, part3: {} };
+        state.checkedInPractice = {};
+        clearInterval(state.timerInterval);
+
+        document.getElementById("resultBanner").classList.add("hidden");
+        const btnTop = document.getElementById("btnSubmitExam");
+        btnTop.textContent = "Nộp bài";
+        btnTop.disabled = false;
+        btnTop.classList.replace("bg-slate-400", "bg-blue-600");
+
+        const btnSide = document.getElementById("btnSubmitSide");
+        btnSide.textContent = "Nộp bài & Chấm điểm";
+        btnSide.disabled = false;
+        btnSide.classList.replace("bg-slate-400", "bg-blue-600");
+
+        renderAllQuestions();
+        document.getElementById("startModal").classList.remove("hidden");
+      });
+    });
+  </script>
+</body>
+</html>
